@@ -1,0 +1,322 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+    --color-fortix-bg: #030508;
+    --color-fortix-surface: rgba(12, 18, 28, 0.72);
+    --color-fortix-text: #f1f5f9;
+    --color-fortix-muted: #b8c5d6;
+    --color-fortix-forest: #12372a;
+    --color-fortix-emerald: #2dd4a0;
+    --color-fortix-gold: #e6b325;
+    --color-fortix-border: rgba(255, 255, 255, 0.1);
+    --color-fortix-tint: rgba(255, 255, 255, 0.04);
+    --color-fortix-hover: rgba(255, 255, 255, 0.08);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.site-body {
+    @apply text-fortix-text font-sans antialiased;
+    background: #030508;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.site-content {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+}
+
+.tech-network-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.site-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 80% 50% at 20% 20%, rgba(31, 110, 67, 0.12), transparent 55%),
+        radial-gradient(ellipse 60% 40% at 80% 70%, rgba(230, 179, 37, 0.06), transparent 50%),
+        linear-gradient(180deg, rgba(3, 5, 8, 0.3) 0%, rgba(3, 5, 8, 0.85) 100%);
+}
+
+::selection {
+    background: color-mix(in srgb, var(--color-fortix-emerald) 35%, transparent);
+    color: #fff;
+}
+
+.announcement-scroll {
+    display: inline-flex;
+    width: max-content;
+    animation: scroll-from-right 40s linear infinite;
+}
+
+@keyframes scroll-from-right {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+}
+
+.site-header {
+    @apply sticky top-0 inset-x-0 z-50 transition-all duration-300;
+}
+
+.site-header.is-scrolled,
+.site-header:not(.is-scrolled) {
+    @apply bg-[rgba(3,5,8,0.75)] backdrop-blur-xl border-b border-fortix-border;
+}
+
+.nav-link {
+    @apply relative text-[0.9375rem] font-medium text-white/75 transition-colors duration-200;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+    @apply text-fortix-gold;
+}
+
+.nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-fortix-emerald transition-all duration-300;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+    @apply w-full;
+}
+
+.btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.9375rem] font-semibold transition-all duration-300 active:scale-[0.98] bg-fortix-emerald text-fortix-bg shadow-lg shadow-emerald-500/20;
+}
+
+.btn-primary:hover {
+    @apply bg-emerald-400 shadow-xl shadow-emerald-400/25 -translate-y-0.5;
+}
+
+.btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.9375rem] font-semibold transition-all duration-300 active:scale-[0.98] border border-white/20 bg-white/5 text-white backdrop-blur-sm;
+}
+
+.btn-secondary:hover {
+    @apply border-fortix-emerald/50 bg-white/10 -translate-y-0.5;
+}
+
+.btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.9375rem] font-semibold transition-all duration-300 active:scale-[0.98] text-fortix-emerald;
+}
+
+.btn-ghost:hover {
+    @apply bg-white/5;
+}
+
+.card {
+    @apply rounded-2xl border border-fortix-border bg-fortix-surface backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.35)] transition-all duration-300;
+}
+
+.card-hover:hover {
+    @apply -translate-y-1.5 border-fortix-emerald/35 shadow-[0_20px_48px_rgba(45,212,160,0.12)] scale-[1.01];
+}
+
+.glass-card {
+    @apply rounded-2xl border border-white/10 bg-[rgba(12,18,28,0.65)] backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4)];
+}
+
+.section {
+    @apply py-20 lg:py-28 relative;
+}
+
+.section-muted,
+.section-white,
+.section-tint {
+    @apply bg-transparent;
+}
+
+.container-fortix {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.eyebrow {
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-fortix-emerald;
+}
+
+.heading {
+    @apply font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl leading-tight;
+}
+
+.lead {
+    @apply text-[1.0625rem] leading-[1.75] text-white/85 sm:text-lg;
+}
+
+.stat-value {
+    @apply font-display text-fortix-emerald tracking-tight;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, #2dd4a0 0%, #e6b325 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-24px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-left.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-scale {
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-scale.is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.stagger > .reveal,
+.stagger > .reveal-scale {
+    transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+.float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.float-delayed {
+    animation: float 7s ease-in-out 1s infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-soft {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.85; }
+}
+
+.hero-orb {
+    animation: pulse-soft 5s ease-in-out infinite;
+}
+
+.tech-badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[0.9375rem] font-medium text-white/90 backdrop-blur-sm transition-all duration-300;
+}
+
+.tech-badge:hover {
+    @apply -translate-y-0.5 border-fortix-emerald/40 shadow-md text-fortix-emerald;
+}
+
+.faq-item[open] summary .faq-icon {
+    @apply rotate-45 text-fortix-emerald;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.mobile-drawer {
+    @apply fixed inset-y-0 right-0 z-[60] w-[min(100%,20rem)] translate-x-full bg-[#0a0f14] border-l border-white/10 shadow-2xl transition-transform duration-300 ease-out;
+}
+
+.mobile-drawer.is-open {
+    @apply translate-x-0;
+}
+
+.mobile-overlay {
+    @apply fixed inset-0 z-[55] bg-black/60 opacity-0 pointer-events-none transition-opacity duration-300 backdrop-blur-sm;
+}
+
+.mobile-overlay.is-open {
+    @apply opacity-100 pointer-events-auto;
+}
+
+.testimonial-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prose-fortix {
+    @apply max-w-none leading-[1.7] text-white/75 text-[1.0625rem];
+}
+
+.prose-fortix h1,
+.prose-fortix h2,
+.prose-fortix h3,
+.prose-fortix h4 {
+    @apply font-display font-bold text-white mt-6 mb-3;
+}
+
+.prose-fortix a {
+    @apply text-fortix-emerald hover:text-emerald-300 underline;
+}
+
+.prose-fortix ul {
+    @apply list-disc list-inside space-y-1 my-4;
+}
+
+.prose-fortix p {
+    @apply mb-4;
+}
+
+.form-input {
+    @apply w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-base text-white outline-none transition-all placeholder:text-white/40 focus:border-fortix-emerald focus:ring-4 focus:ring-fortix-emerald/15 backdrop-blur-sm;
+}
+
+.erp-highlight {
+    @apply rounded-2xl border border-fortix-emerald/30 bg-gradient-to-br from-fortix-forest/40 to-transparent p-8 lg:p-10 backdrop-blur-md;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tech-network-canvas {
+        display: none;
+    }
+
+    .reveal,
+    .reveal-left,
+    .reveal-scale {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
