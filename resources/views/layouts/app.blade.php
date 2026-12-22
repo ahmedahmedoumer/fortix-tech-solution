@@ -1,14 +1,78 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth dark-ready">
+<html lang="en" data-ui-lang="en" class="scroll-smooth dark-ready">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', $settings['meta_title'] ?? 'Fortix Tech Solutions')</title>
     <meta name="description" content="@yield('description', $settings['meta_description'] ?? 'Software and technology solutions in Addis Ababa, Ethiopia')">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="alternate" hreflang="en" href="{{ url('/') }}?lang=en">
+    <link rel="alternate" hreflang="am" href="{{ url('/') }}?lang=am">
+    <link rel="alternate" hreflang="x-default" href="{{ url('/') }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="@yield('title', $settings['meta_title'] ?? 'Fortix Tech Solutions')">
+    <meta property="og:description" content="@yield('description', $settings['meta_description'] ?? 'Software and technology solutions in Addis Ababa, Ethiopia')">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/image.png') }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="@yield('title', $settings['meta_title'] ?? 'Fortix Tech Solutions')">
+    <meta name="twitter:description" content="@yield('description', $settings['meta_description'] ?? 'Software and technology solutions in Addis Ababa, Ethiopia')">
+    <meta name="twitter:image" content="{{ asset('images/image.png') }}">
     <link rel="icon" href="{{ asset('images/image.png') }}" type="image/png">
+    <script>
+        try {
+            var storedLang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('fortix-lang');
+            if (storedLang === 'am' || storedLang === 'en') document.documentElement.dataset.uiLang = storedLang;
+            var reduce = localStorage.getItem('fortix-reduce') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduce) document.documentElement.dataset.reduce = '1';
+            else document.documentElement.classList.add('js-motion');
+            if (!reduce && !sessionStorage.getItem('fortix-intro')) {
+                document.documentElement.classList.add('show-intro');
+                setTimeout(function () {
+                    document.documentElement.classList.remove('show-intro');
+                    try { sessionStorage.setItem('fortix-intro', '1'); } catch (err) {}
+                }, 1100);
+            }
+        } catch (e) {}
+    </script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @php
+        $orgPhone = trim((string) ($settings['phone'] ?? ''));
+        $orgPhoneOk = $orgPhone !== '' && ! preg_match('/x/i', $orgPhone) && ! preg_match('/0{3,}\s*0{3,}/', $orgPhone);
+        $org = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Organization',
+            'name' => $settings['company_name'] ?? 'Fortix Tech Solutions',
+            'url' => url('/'),
+            'logo' => asset('images/image.png'),
+            'email' => $settings['email'] ?? 'info@fortixtech.com',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => $settings['address'] ?? 'Megengna City Mall, 10th Floor',
+                'addressLocality' => $settings['city'] ?? 'Addis Ababa',
+                'addressCountry' => $settings['country'] ?? 'Ethiopia',
+            ],
+        ];
+        if ($orgPhoneOk) {
+            $org['telephone'] = $orgPhone;
+        }
+    @endphp
+    <script type="application/ld+json">{!! json_encode($org, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 </head>
 <body class="site-body">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+    <div class="fortix-intro" aria-hidden="true">
+        <svg class="intro-mark" viewBox="0 0 80 80">
+            <path d="M18 14 h28 M18 14 v52 M18 40 h22 M50 18 c14 4 16 28 0 36 c-8 4-16-2-16-12" />
+        </svg>
+    </div>
+    <button type="button" class="to-top" data-to-top hidden aria-label="Back to top">
+        <svg viewBox="0 0 36 36" class="h-full w-full" aria-hidden="true">
+            <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2"></circle>
+            <circle cx="18" cy="18" r="15" fill="none" stroke="#2dd4a0" stroke-width="2" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 18 18)"></circle>
+        </svg>
+    </button>
     <canvas id="tech-network-bg" class="tech-network-canvas" aria-hidden="true"></canvas>
     <div class="site-overlay" aria-hidden="true"></div>
 
@@ -32,7 +96,7 @@
 
         @include('partials.header')
 
-        <main>
+        <main id="content">
             @yield('content')
         </main>
 
@@ -58,5 +122,11 @@
         </nav>
         <a href="#contact" class="btn-primary mt-auto">Contact Us</a>
     </aside>
+    @include('partials.contact-dock')
+
+    <dialog id="command-palette" class="command-palette" aria-label="Jump to a section">
+        <input id="palette-input" type="search" class="form-input" placeholder="Jump to a section" autocomplete="off">
+        <ul id="palette-list" class="mt-3 max-h-80 space-y-1 overflow-auto" role="listbox"></ul>
+    </dialog>
 </body>
 </html>

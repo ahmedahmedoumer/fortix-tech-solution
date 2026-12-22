@@ -1,4 +1,4 @@
-<footer class="border-t border-fortix-border bg-[rgba(3,5,8,0.9)] backdrop-blur-xl text-white mt-20">
+<footer class="site-footer border-t border-fortix-border bg-[rgba(3,5,8,0.9)] backdrop-blur-xl text-white mt-20">
     <div class="container-fortix py-16 lg:py-20">
         <div class="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
             <div class="lg:col-span-4">
@@ -40,8 +40,12 @@
                     @if(!empty($settings['email'] ?? null))
                         <li class="flex gap-2"><i data-lucide="mail" class="w-4 h-4 shrink-0 mt-0.5 text-fortix-gold"></i><a href="mailto:{{ $settings['email'] }}" class="hover:text-white">{{ $settings['email'] }}</a></li>
                     @endif
-                    @if(!empty($settings['phone'] ?? null))
-                        <li class="flex gap-2"><i data-lucide="phone" class="w-4 h-4 shrink-0 mt-0.5 text-fortix-gold"></i><a href="tel:{{ $settings['phone'] }}" class="hover:text-white">{{ $settings['phone'] }}</a></li>
+                    @php
+                        $footerPhone = trim((string) ($settings['phone'] ?? ''));
+                        $footerPhoneOk = $footerPhone !== '' && ! preg_match('/x/i', $footerPhone) && ! preg_match('/0{3,}\s*0{3,}/', $footerPhone);
+                    @endphp
+                    @if($footerPhoneOk)
+                        <li class="flex gap-2"><i data-lucide="phone" class="w-4 h-4 shrink-0 mt-0.5 text-fortix-gold"></i><a href="tel:{{ $footerPhone }}" class="hover:text-white">{{ $footerPhone }}</a></li>
                     @endif
                     @if(!empty($settings['office_hours'] ?? null))
                         <li class="flex gap-2"><i data-lucide="clock" class="w-4 h-4 shrink-0 mt-0.5 text-fortix-gold"></i>{{ $settings['office_hours'] }}</li>
@@ -62,7 +66,8 @@
 
         <div class="mt-14 flex flex-col gap-3 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between text-sm text-white/50">
             <p>&copy; {{ date('Y') }} {{ $settings['company_name'] ?? 'Fortix Tech Solutions' }}. All rights reserved.</p>
-            <div class="flex gap-6">
+            <div class="flex flex-wrap items-center gap-6">
+                <button type="button" data-reduce-toggle aria-pressed="false" class="min-h-11 rounded-full border border-white/15 px-3 text-white/70 hover:text-white">Reduce motion</button>
                 <a href="{{ route('news.index') }}" class="hover:text-white transition-colors">News</a>
                 <a href="{{ route('careers.index') }}" class="hover:text-white transition-colors">Careers</a>
                 <a href="#contact" class="hover:text-white transition-colors">Contact</a>
