@@ -7,7 +7,8 @@
 |
 | Required keys: id, title_am, title_en, start_iso, platform_link
 | start_iso null keeps the session visible and skips countdown/calendar.
-| TODO: replace placeholder times, platform links, and seat/duration text.
+| TODO: replace placeholder platform links and seat text.
+| All three classes run Ethiopian evening 2:00–4:00, which is 8:00–10:00 PM in Addis Ababa.
 */
 
 return [
@@ -65,10 +66,11 @@ return [
             'title_am' => 'ሶፍትዌር ምንድን ነው እና የንግድ ባለቤት እንዴት ይጠቀምበታል',
             'title_en' => 'What software is, and how a business owner uses it',
             'date_label' => 'ታህሳስ 23',
-            // TODO: confirm this clock time. ታህሳስ 23, 2019 EC is 1 January 2027.
-            'start_iso' => '2027-01-01T09:00:00+03:00',
+            // ታህሳስ 23, 2019 EC is 1 January 2027. Ethiopian evening 2:00 is 8:00 PM EAT.
+            'start_iso' => '2027-01-01T20:00:00+03:00',
             'platform_link' => '',
-            'duration' => '[ADD DURATION]',
+            'duration' => 'ማታ 2–4 ሰዓት · 8:00–10:00 PM',
+            'duration_hours' => 2,
             'seats' => '[ADD SEATS LEFT]',
             'learn' => [
                 'What software is, in plain language, for any business.',
@@ -86,10 +88,11 @@ return [
             'title_am' => 'ለንግድዎ ነፃ ሶፍትዌር እንዴት ያገኛሉ እና ዋጋን እንዴት ያስተዳድራሉ',
             'title_en' => 'How to get free software for your business, manage price, and use it',
             'date_label' => 'ታህሳስ 24',
-            // TODO: confirm this clock time. ታህሳስ 24, 2019 EC is 2 January 2027.
-            'start_iso' => '2027-01-02T09:00:00+03:00',
+            // ታህሳስ 24, 2019 EC is 2 January 2027. Ethiopian evening 2:00 is 8:00 PM EAT.
+            'start_iso' => '2027-01-02T20:00:00+03:00',
             'platform_link' => '',
-            'duration' => '[ADD DURATION]',
+            'duration' => 'ማታ 2–4 ሰዓት · 8:00–10:00 PM',
+            'duration_hours' => 2,
             'seats' => '[ADD SEATS LEFT]',
             'learn' => [
                 'How a business gets software for free, and what “free” includes.',
@@ -107,10 +110,11 @@ return [
             'title_am' => 'የኩባንያዎን ድረ-ገጽ በ AI ደረጃ በደረጃ እንዴት ይገነባሉ',
             'title_en' => 'Build your company website with AI, step by step',
             'date_label' => 'ታህሳስ 25',
-            // TODO: confirm this clock time. ታህሳስ 25, 2019 EC is 3 January 2027.
-            'start_iso' => '2027-01-03T09:00:00+03:00',
+            // ታህሳስ 25, 2019 EC is 3 January 2027. Ethiopian evening 2:00 is 8:00 PM EAT.
+            'start_iso' => '2027-01-03T20:00:00+03:00',
             'platform_link' => '',
-            'duration' => '[ADD DURATION]',
+            'duration' => 'ማታ 2–4 ሰዓት · 8:00–10:00 PM',
+            'duration_hours' => 2,
             'seats' => '[ADD SEATS LEFT]',
             'learn' => [
                 'Build a company website with AI, one step at a time.',
@@ -175,10 +179,10 @@ return [
             'industry_en' => 'Manufacturing',
             'industry_am' => 'ማምረቻ',
             'business_type' => 'Manufacturing',
-            // TODO: supply public/images/clients/rama-logo.webp
-            'logo' => 'images/clients/rama-logo.webp',
-            // TODO: supply public/images/clients/rama.webp
-            'screenshot' => 'images/clients/rama.webp',
+            'logo' => 'images/clients/rama.png',
+            'screenshot' => 'images/clients/rama.png',
+            'screenshot_fit' => 'contain',
+            'screenshot_bg' => 'white',
             'challenge_en' => 'Production, stock, and orders need to stay clear in one manufacturing workflow.',
             'challenge_am' => 'ምርት፣ ስቶክ እና ትዕዛዝ በአንድ የማምረቻ ስራ ላይ ግልጽ መሆን አለባቸው።',
             'solution_en' => 'Manufacturing software for production, stock, and orders.',
@@ -195,8 +199,8 @@ return [
             'business_type' => 'Kiosk',
             // TODO: supply public/images/clients/kiosk-logo.webp
             'logo' => 'images/clients/kiosk-logo.webp',
-            // TODO: supply public/images/clients/kiosk.webp
-            'screenshot' => 'images/clients/kiosk.webp',
+            'screenshot' => 'images/clients/kiosk.jpg',
+            'screenshot_fit' => 'contain',
             'challenge_en' => 'Customers need a kiosk they can use on their own.',
             'challenge_am' => 'ደንበኞች በራሳቸው የሚጠቀሙበት ኪዮስክ ያስፈልጋቸዋል።',
             'solution_en' => 'A kiosk and self-service application.',
@@ -213,8 +217,8 @@ return [
             'business_type' => 'Furniture',
             // TODO: supply public/images/clients/taha-logo.webp
             'logo' => 'images/clients/taha-logo.webp',
-            // TODO: supply public/images/clients/taha.webp
-            'screenshot' => 'images/clients/taha.webp',
+            'screenshot' => 'images/clients/taha.jpg',
+            'screenshot_fit' => 'contain',
             'challenge_en' => 'Sales, stock, and orders for a furniture business need one system.',
             'challenge_am' => 'የቤት ዕቃዎች ንግድ ሽያጭ፣ ስቶክ እና ትዕዛዝ አንድ ስርዓት ይፈልጋሉ።',
             'solution_en' => 'A furniture business system for sales, stock, and orders.',

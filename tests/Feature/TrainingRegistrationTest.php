@@ -34,6 +34,12 @@ class TrainingRegistrationTest extends TestCase
         $response->assertSee('ታህሳስ 23');
         $response->assertSee('ታህሳስ 24');
         $response->assertSee('ታህሳስ 25');
+        $response->assertSee('ማታ 2–4 ሰዓት');
+        $response->assertDontSee('[ADD DURATION]');
+        $response->assertSee('images/clients/taha.jpg');
+        $response->assertSee('images/clients/kiosk.jpg');
+        $response->assertSee('images/clients/rama.png');
+        $response->assertDontSee('Screenshot slot');
         $response->assertSee('What software is, and how a business owner uses it');
         $response->assertSee('How to get free software for your business, manage price, and use it');
         $response->assertSee('Build your company website with AI, step by step');
@@ -47,14 +53,18 @@ class TrainingRegistrationTest extends TestCase
         $response->assertDontSee('Budget range');
     }
 
-    public function test_other_business_type_stores_the_typed_name(): void
+    public function test_written_business_type_is_stored(): void
     {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Write your business')
+            ->assertDontSee('name="business_type_other"', false);
+
         $response = $this->post(route('training.register'), [
             'name' => 'Sara Bekele',
             'phone' => '+251911000002',
             'email' => 'sara@example.com',
-            'business_type' => 'Other',
-            'business_type_other' => 'Pharmacy',
+            'business_type' => 'Pharmacy',
             'sessions' => ['choose-software'],
         ]);
 
@@ -129,6 +139,8 @@ class TrainingRegistrationTest extends TestCase
         $response->assertHeader('content-type', 'text/calendar; charset=utf-8');
         $response->assertSee('BEGIN:VCALENDAR', false);
         $response->assertSee('SUMMARY:', false);
+        $response->assertSee('DTSTART:20270101T170000Z', false);
+        $response->assertSee('DTEND:20270101T190000Z', false);
     }
 
     public function test_reminder_email_sends_only_inside_the_day_before_a_session(): void
@@ -148,7 +160,7 @@ class TrainingRegistrationTest extends TestCase
         $this->artisan('training:send-reminders')->assertSuccessful();
         Mail::assertNothingSent();
 
-        Carbon::setTestNow(Carbon::parse('2026-12-31T10:00:00+03:00'));
+        Carbon::setTestNow(Carbon::parse('2027-01-01T10:00:00+03:00'));
         $this->artisan('training:send-reminders')->assertSuccessful();
         Mail::assertSent(SessionReminderMail::class, function (SessionReminderMail $mail) use ($registration) {
             return $mail->hasTo($registration->email)

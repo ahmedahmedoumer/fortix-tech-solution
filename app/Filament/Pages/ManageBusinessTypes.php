@@ -91,7 +91,7 @@ class ManageBusinessTypes extends Page
         return $schema
             ->components([
                 Section::make('Add a business type')
-                    ->description('The registration list already includes '.$seed.'. Add more names below, one per line. People whose business is not listed still choose Add your business and type the name.')
+                    ->description('The quiz list already includes '.$seed.'. Add more names below, one per line. Registration lets each person write their own business type.')
                     ->schema([
                         Textarea::make('extra_business_types')
                             ->label('Extra types')

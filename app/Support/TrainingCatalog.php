@@ -95,7 +95,7 @@ class TrainingCatalog
             return null;
         }
 
-        $end = $start->copy()->addHour();
+        $end = $start->copy()->addHours(self::durationHours($session));
         $dates = $start->copy()->utc()->format('Ymd\THis\Z').'/'.$end->copy()->utc()->format('Ymd\THis\Z');
         $details = trim($session['title_am']."\n".$session['title_en']."\nDuration: ".$session['duration']);
 
@@ -113,7 +113,7 @@ class TrainingCatalog
     public static function ics(array $session): string
     {
         $start = $session['starts_at'];
-        $end = $start->copy()->utc()->addHour();
+        $end = $start->copy()->utc()->addHours(self::durationHours($session));
         $stamp = now()->utc()->format('Ymd\THis\Z');
         $uid = $session['id'].'@fortixtech.com';
         $summary = self::escapeIcs($session['title_en'].' / '.$session['title_am']);
@@ -182,6 +182,16 @@ class TrainingCatalog
         }
 
         return preg_split('/\r\n|\r|\n/', $raw) ?: [];
+    }
+
+    /**
+     * @param  array<string, mixed>  $session
+     */
+    private static function durationHours(array $session): int
+    {
+        $hours = (int) ($session['duration_hours'] ?? 2);
+
+        return max(1, $hours);
     }
 
     private static function parseStart(mixed $value): ?Carbon

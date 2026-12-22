@@ -13,6 +13,9 @@
         $selectedSessions = [$selectedSessions];
     }
     $selectedBusiness = old('business_type', request('business_type'));
+    if ($selectedBusiness === 'Other') {
+        $selectedBusiness = old('business_type_other', '');
+    }
     $giftChecked = (string) old('claims_stock_gift', '1') === '1';
 @endphp
 
@@ -29,7 +32,7 @@
             <div class="card mx-auto mt-8 max-w-xl p-5 text-center reveal">
                 <p class="text-xs font-semibold uppercase tracking-[0.14em] text-fortix-gold">Next session</p>
                 <p class="am mt-2 text-lg font-semibold text-white">{{ $nextTrainingSession['title_am'] }}</p>
-                <p class="mt-1 text-sm text-fortix-muted">{{ $nextTrainingSession['title_en'] }} · {{ $nextTrainingSession['date_label'] }}</p>
+                <p class="mt-1 text-sm text-fortix-muted">{{ $nextTrainingSession['title_en'] }} · {{ $nextTrainingSession['date_label'] }} · {{ $nextTrainingSession['duration'] }}</p>
                 <p class="mt-4 font-display text-3xl font-bold text-fortix-emerald" data-countdown="{{ $nextTrainingSession['starts_at']->toIso8601String() }}" aria-live="polite">--</p>
             </div>
         @endif
@@ -184,10 +187,9 @@
                         @include('partials.client-logo', ['client' => $client])
                         <span class="shrink-0 rounded-full border border-fortix-emerald/30 px-3 py-1 text-xs text-fortix-emerald">{{ $client['industry_en'] }}</span>
                     </div>
-                    {{-- TODO: supply a compressed WebP screenshot at public/{{ $client['screenshot'] }} --}}
-                    <div class="aspect-[16/10] bg-[#0c121c]">
+                    <div class="relative aspect-[16/10] overflow-hidden {{ ($client['screenshot_bg'] ?? '') === 'white' ? 'bg-white' : 'bg-[#0c121c]' }}">
                         @if (! empty($client['screenshot']) && is_file(public_path($client['screenshot'])))
-                            <img src="{{ asset($client['screenshot']) }}" alt="{{ $client['name'] }} screenshot" width="640" height="400" class="h-full w-full object-cover" loading="lazy" decoding="async">
+                            <img src="{{ asset($client['screenshot']) }}" alt="{{ $client['name'] }}" width="640" height="400" class="absolute inset-0 h-full w-full {{ ($client['screenshot_fit'] ?? 'contain') === 'cover' ? 'object-cover' : 'object-contain' }}" loading="lazy" decoding="async">
                         @else
                             <div class="flex h-full items-center justify-center px-4 text-center text-sm text-fortix-muted">Screenshot slot</div>
                         @endif
@@ -279,15 +281,7 @@
                 <div data-reg-step="2" class="hidden space-y-4">
                 <label class="block text-sm font-semibold text-white">
                     Business type · <span class="am font-normal">የንግድ አይነት</span>
-                    <select name="business_type" required class="form-input mt-2">
-                        @foreach (\App\Support\TrainingCatalog::businessTypes() as $type)
-                            <option value="{{ $type }}" @selected($selectedBusiness === $type)>{{ \App\Support\TrainingCatalog::businessTypeLabel($type) }}</option>
-                        @endforeach
-                    </select>
-                </label>
-                <label class="block text-sm font-semibold text-white {{ $selectedBusiness === 'Other' ? '' : 'hidden' }}" data-business-other>
-                    Your business name · <span class="am font-normal">የንግድ ስም</span>
-                    <input name="business_type_other" value="{{ old('business_type_other') }}" maxlength="80" class="form-input mt-2" placeholder="Pharmacy, construction, cafe">
+                    <input name="business_type" value="{{ $selectedBusiness }}" required maxlength="80" class="form-input mt-2" placeholder="Write your business · የንግድዎን ይጻፉ" autocomplete="organization">
                 </label>
                 <p class="hidden text-sm text-fortix-gold" data-step-error role="alert"></p>
                 <div class="flex flex-wrap gap-2">
@@ -313,6 +307,7 @@
                                 <span class="min-w-0">
                                     <span class="am block font-semibold text-white">{{ $session['title_am'] }}</span>
                                     <span class="block text-fortix-muted">{{ $session['title_en'] }}</span>
+                                    <span class="mt-1 block text-xs text-fortix-gold">{{ $session['date_label'] }} · {{ $session['duration'] }}</span>
                                 </span>
                             </label>
                         @endforeach

@@ -11,7 +11,7 @@
         alt="{{ $client['name'] }}"
         width="160"
         height="64"
-        class="h-14 w-auto max-w-full object-contain"
+        class="h-14 w-auto max-w-full rounded-lg object-contain {{ ($client['screenshot_bg'] ?? '') === 'white' ? 'bg-white p-1' : '' }}"
         loading="lazy"
         decoding="async"
     >

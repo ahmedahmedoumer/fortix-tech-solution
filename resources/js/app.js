@@ -475,7 +475,7 @@ function initSoftwareQuiz() {
         const session = form.querySelector(`input[name="sessions[]"][value="${CSS.escape(recommendation.session)}"]`);
 
         if (business) {
-            business.value = recommendation.business_type;
+            business.value = recommendation.business_type === 'Other' ? '' : recommendation.business_type;
             business.dispatchEvent(new Event('change'));
         }
         if (source) source.value = 'quiz';
@@ -777,14 +777,8 @@ function initRegisterWizard() {
         }
         if (step.dataset.regStep === '2') {
             const business = step.querySelector('[name="business_type"]');
-            const other = step.querySelector('[name="business_type_other"]');
-            if (!business.value) {
-                message(step, 'Choose a business type. የንግድ አይነት ይምረጡ።');
-                shake(step);
-                return false;
-            }
-            if (business.value === 'Other' && !other.value.trim()) {
-                message(step, 'Type your business type. የንግድ አይነትዎን ይጻፉ።');
+            if (!business.value.trim()) {
+                message(step, 'Write your business type. የንግድ አይነትዎን ይጻፉ።');
                 shake(step);
                 return false;
             }
@@ -797,13 +791,6 @@ function initRegisterWizard() {
         message(step, '');
         return true;
     };
-    const business = form.querySelector('[name="business_type"]');
-    const otherWrap = form.querySelector('[data-business-other]');
-    const syncOther = () => {
-        if (!otherWrap || !business) return;
-        otherWrap.classList.toggle('hidden', business.value !== 'Other');
-    };
-    business?.addEventListener('change', syncOther);
     form.addEventListener('click', (event) => {
         if (event.target.closest('[data-step-next]')) {
             if (validate(steps[index])) show(index + 1);
@@ -825,13 +812,12 @@ function initRegisterWizard() {
         } catch (e) {}
         form.addEventListener('input', () => {
             const data = {};
-            ['name', 'phone', 'email', 'business_type', 'business_type_other'].forEach((key) => {
+            ['name', 'phone', 'email', 'business_type'].forEach((key) => {
                 const field = form.elements.namedItem(key);
                 if (field) data[key] = field.value;
             });
             localStorage.setItem(form.dataset.draft, JSON.stringify(data));
         });
     }
-    syncOther();
     show(0);
 }

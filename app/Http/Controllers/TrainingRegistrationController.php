@@ -14,15 +14,14 @@ class TrainingRegistrationController extends Controller
     public function store(Request $request)
     {
         $request->merge([
-            'business_type_other' => trim((string) $request->input('business_type_other', '')),
+            'business_type' => trim((string) $request->input('business_type', '')),
         ]);
 
         $validator = Validator::make($request->all(), [
             'name' => ['required', 'string', 'max:120'],
             'phone' => ['required', 'string', 'max:40'],
             'email' => ['required', 'email', 'max:160'],
-            'business_type' => ['required', 'string', Rule::in(TrainingCatalog::businessTypes())],
-            'business_type_other' => ['nullable', 'string', 'max:80', 'required_if:business_type,Other'],
+            'business_type' => ['required', 'string', 'max:80'],
             'sessions' => ['required', 'array', 'min:1'],
             'sessions.*' => ['string', 'distinct', Rule::in(TrainingCatalog::openSessionIds())],
             'claims_stock_gift' => ['nullable', 'boolean'],
@@ -42,9 +41,7 @@ class TrainingRegistrationController extends Controller
             'name' => $data['name'],
             'phone' => $data['phone'],
             'email' => $data['email'],
-            'business_type' => $data['business_type'] === 'Other'
-                ? trim($data['business_type_other'])
-                : $data['business_type'],
+            'business_type' => $data['business_type'],
             'sessions' => array_values($data['sessions']),
             'claims_stock_gift' => $request->boolean('claims_stock_gift'),
             'source' => $data['source'] ?? 'form',

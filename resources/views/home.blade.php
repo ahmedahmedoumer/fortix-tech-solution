@@ -112,10 +112,10 @@
                 </p>
 
                 <p class="reveal am mt-4 max-w-xl text-base leading-relaxed text-white/85" style="--i:2" lang="am" data-lang="am">
-                    ነፃ ስልጠና፦ ታህሳስ 23፣ 24 እና 25። ሶፍትዌር ምንድን ነው፣ ነፃ ሶፍትዌር እንዴት ይገኛል፣ እና ድረ-ገጽ በ AI እንዴት ይገነባል።
+                    ነፃ ስልጠና፦ ታህሳስ 23፣ 24 እና 25፣ ማታ 2–4 ሰዓት። ሶፍትዌር ምንድን ነው፣ ነፃ ሶፍትዌር እንዴት ይገኛል፣ እና ድረ-ገጽ በ AI እንዴት ይገነባል።
                 </p>
                 <p class="reveal lead mt-3 max-w-xl" style="--i:2" data-lang="en">
-                    Three free classes on Tahsas 23, 24, and 25: what software is for a business owner, how to get free software and manage price, and how to build your company website with AI.
+                    Three free classes on Tahsas 23, 24, and 25, evenings 2:00–4:00 (8:00–10:00 PM): what software is for a business owner, how to get free software and manage price, and how to build your company website with AI.
                 </p>
 
                 <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style="--i:3">
