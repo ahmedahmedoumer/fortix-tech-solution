@@ -22,6 +22,12 @@ class ProductResource extends Resource
 
     protected static string|\UnitEnum|null $navigationGroup = 'Website';
 
+    protected static ?string $navigationLabel = 'Software Products';
+
+    protected static ?string $modelLabel = 'software product';
+
+    protected static ?string $pluralModelLabel = 'software products';
+
     protected static ?int $navigationSort = 3;
 
     public static function form(Schema $schema): Schema

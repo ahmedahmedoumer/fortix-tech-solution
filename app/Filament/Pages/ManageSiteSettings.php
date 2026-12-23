@@ -121,9 +121,11 @@ class ManageSiteSettings extends Page
                             ->maxLength(255),
                         FileUpload::make('hero_image')
                             ->image()
+                            ->disk('public')
                             ->directory('settings'),
                         FileUpload::make('logo')
                             ->image()
+                            ->disk('public')
                             ->directory('settings'),
                     ]),
                 Section::make('About Section')

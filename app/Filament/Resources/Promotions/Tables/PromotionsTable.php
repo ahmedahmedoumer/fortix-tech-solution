@@ -19,6 +19,7 @@ class PromotionsTable
         return $table
             ->columns([
                 ImageColumn::make('image')
+                    ->disk('public')
                     ->circular(),
                 TextColumn::make('title')
                     ->searchable()

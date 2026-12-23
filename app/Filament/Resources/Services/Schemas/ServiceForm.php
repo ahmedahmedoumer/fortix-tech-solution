@@ -30,6 +30,7 @@ class ServiceForm
                             ->placeholder('Icon name or emoji'),
                         FileUpload::make('image')
                             ->image()
+                            ->disk('public')
                             ->directory('services'),
                         TextInput::make('sort_order')
                             ->numeric()

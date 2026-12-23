@@ -33,7 +33,7 @@ return new class extends Migration
             $table->string('session_id');
             $table->timestamp('sent_at');
 
-            $table->unique(['training_registration_id', 'session_id']);
+            $table->unique(['training_registration_id', 'session_id'], 'tr_session_unique');
         });
 
         if (Schema::hasTable('navigation_items')) {

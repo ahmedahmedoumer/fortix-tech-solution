@@ -75,7 +75,10 @@ class WebsiteSeeder extends Seeder
         ];
 
         foreach ($items as $item) {
-            NavigationItem::query()->create(array_merge($item, ['is_active' => true]));
+            NavigationItem::query()->updateOrCreate(
+                ['label' => $item['label'], 'location' => $item['location']],
+                array_merge($item, ['is_active' => true])
+            );
         }
     }
 
@@ -90,7 +93,10 @@ class WebsiteSeeder extends Seeder
         ];
 
         foreach ($services as $service) {
-            Service::query()->create(array_merge($service, ['is_active' => true]));
+            Service::query()->updateOrCreate(
+                ['name' => $service['name']],
+                array_merge($service, ['is_active' => true])
+            );
         }
     }
 
@@ -152,91 +158,108 @@ class WebsiteSeeder extends Seeder
         ];
 
         foreach ($products as $product) {
-            Product::query()->create(array_merge($product, ['is_active' => true]));
+            Product::query()->updateOrCreate(
+                ['slug' => $product['slug']],
+                array_merge($product, ['is_active' => true])
+            );
         }
     }
 
     private function seedAnnouncements(): void
     {
-        Announcement::query()->create([
-            'title' => 'Welcome to Fortix Tech Solutions',
-            'content' => 'Visit us at Megengna City Mall, 10th Floor. We are open Monday to Saturday from 9 AM to 6 PM to support your next digital step.',
-            'type' => 'info',
-            'is_active' => true,
-            'show_on_homepage' => true,
-            'sort_order' => 1,
-        ]);
+        Announcement::query()->updateOrCreate(
+            ['title' => 'Welcome to Fortix Tech Solutions'],
+            [
+                'content' => 'Visit us at Megengna City Mall, 10th Floor. We are open Monday to Saturday from 9 AM to 6 PM to support your next digital step.',
+                'type' => 'info',
+                'is_active' => true,
+                'show_on_homepage' => true,
+                'sort_order' => 1,
+            ]
+        );
     }
 
     private function seedPromotions(): void
     {
-        Promotion::query()->create([
-            'title' => 'Start your free trial on ZemenStock',
-            'description' => 'Manage inventory with a platform trusted by over 100 businesses. Join today and give your team a clearer way to work.',
-            'template' => 'banner',
-            'link' => 'https://zemenstock.com',
-            'button_text' => 'Try ZemenStock',
-            'is_active' => true,
-            'sort_order' => 1,
-        ]);
+        Promotion::query()->updateOrCreate(
+            ['title' => 'Start your free trial on ZemenStock'],
+            [
+                'description' => 'Manage inventory with a platform trusted by over 100 businesses. Join today and give your team a clearer way to work.',
+                'template' => 'banner',
+                'link' => 'https://zemenstock.com',
+                'button_text' => 'Try ZemenStock',
+                'is_active' => true,
+                'sort_order' => 1,
+            ]
+        );
 
-        Promotion::query()->create([
-            'title' => 'Learn software engineering with SkillXPlus',
-            'description' => 'Build practical skills with courses designed for real work. Join more than 1,000 students on their learning journey.',
-            'template' => 'hero',
-            'link' => 'https://skillxplus.com',
-            'button_text' => 'Enroll now',
-            'is_active' => true,
-            'sort_order' => 2,
-        ]);
+        Promotion::query()->updateOrCreate(
+            ['title' => 'Learn software engineering with SkillXPlus'],
+            [
+                'description' => 'Build practical skills with courses designed for real work. Join more than 1,000 students on their learning journey.',
+                'template' => 'hero',
+                'link' => 'https://skillxplus.com',
+                'button_text' => 'Enroll now',
+                'is_active' => true,
+                'sort_order' => 2,
+            ]
+        );
     }
 
     private function seedNews(): void
     {
-        NewsItem::query()->create([
-            'title' => 'Fortix expands products that support Ethiopian businesses',
-            'slug' => 'fortix-expands-product-portfolio',
-            'excerpt' => 'Grow with platforms that serve more than 100 clients and 1,000 students. Our product family continues to expand across Ethiopia.',
-            'content' => '<p>Grow with Fortix Tech Solutions as we expand the products that support businesses and learners across Ethiopia. Through ZemenStock, we help more than 100 trusted clients manage inventory with confidence.</p><p>Build skills for the future with SkillXPlus, where more than 1,000 students learn practical software engineering. From Addis Ababa, we continue providing the foundation your digital journey needs.</p>',
-            'published_at' => now()->subDays(7),
-            'is_active' => true,
-            'is_featured' => true,
-        ]);
+        NewsItem::query()->updateOrCreate(
+            ['slug' => 'fortix-expands-product-portfolio'],
+            [
+                'title' => 'Fortix expands products that support Ethiopian businesses',
+                'excerpt' => 'Grow with platforms that serve more than 100 clients and 1,000 students. Our product family continues to expand across Ethiopia.',
+                'content' => '<p>Grow with Fortix Tech Solutions as we expand the products that support businesses and learners across Ethiopia. Through ZemenStock, we help more than 100 trusted clients manage inventory with confidence.</p><p>Build skills for the future with SkillXPlus, where more than 1,000 students learn practical software engineering. From Addis Ababa, we continue providing the foundation your digital journey needs.</p>',
+                'published_at' => now()->subDays(7),
+                'is_active' => true,
+                'is_featured' => true,
+            ]
+        );
 
-        NewsItem::query()->create([
-            'title' => 'Visit our office at Megengna City Mall',
-            'slug' => 'new-office-megengna-city-mall',
-            'excerpt' => 'Meet our team on the 10th floor of Megengna City Mall in Addis Ababa. We welcome partners and clients throughout the week.',
-            'content' => '<p>Visit Fortix Tech Solutions at our office on the 10th floor of Megengna City Mall in Addis Ababa. Our team is available Monday through Saturday from 9:00 AM to 6:00 PM.</p><p>Start a conversation about software, digital marketing, or training. We look forward to welcoming you and helping you take the next step.</p>',
-            'published_at' => now()->subDays(14),
-            'is_active' => true,
-        ]);
+        NewsItem::query()->updateOrCreate(
+            ['slug' => 'new-office-megengna-city-mall'],
+            [
+                'title' => 'Visit our office at Megengna City Mall',
+                'excerpt' => 'Meet our team on the 10th floor of Megengna City Mall in Addis Ababa. We welcome partners and clients throughout the week.',
+                'content' => '<p>Visit Fortix Tech Solutions at our office on the 10th floor of Megengna City Mall in Addis Ababa. Our team is available Monday through Saturday from 9:00 AM to 6:00 PM.</p><p>Start a conversation about software, digital marketing, or training. We look forward to welcoming you and helping you take the next step.</p>',
+                'published_at' => now()->subDays(14),
+                'is_active' => true,
+            ]
+        );
     }
 
     private function seedJobs(): void
     {
-        JobOpening::query()->create([
-            'title' => 'Full Stack Developer',
-            'department' => 'Engineering',
-            'location' => 'Addis Ababa, Ethiopia',
-            'employment_type' => 'full-time',
-            'description' => '<p>Build products that support businesses across Ethiopia with our engineering team. You will work on SaaS platforms such as ZemenStock, Adewire, and internal tools that people use every day.</p>',
-            'requirements' => '<ul><li>3+ years experience with Laravel and PHP</li><li>Comfortable with JavaScript and modern frontend tools</li><li>Experience with MySQL or PostgreSQL</li><li>Clear communication and strong problem-solving skills</li></ul>',
-            'apply_email' => 'careers@fortixtech.com',
-            'is_active' => true,
-            'sort_order' => 1,
-        ]);
+        JobOpening::query()->updateOrCreate(
+            ['title' => 'Full Stack Developer'],
+            [
+                'department' => 'Engineering',
+                'location' => 'Addis Ababa, Ethiopia',
+                'employment_type' => 'full-time',
+                'description' => '<p>Build products that support businesses across Ethiopia with our engineering team. You will work on SaaS platforms such as ZemenStock, Adewire, and internal tools that people use every day.</p>',
+                'requirements' => '<ul><li>3+ years experience with Laravel and PHP</li><li>Comfortable with JavaScript and modern frontend tools</li><li>Experience with MySQL or PostgreSQL</li><li>Clear communication and strong problem-solving skills</li></ul>',
+                'apply_email' => 'careers@fortixtech.com',
+                'is_active' => true,
+                'sort_order' => 1,
+            ]
+        );
 
-        JobOpening::query()->create([
-            'title' => 'Digital Marketing Specialist',
-            'department' => 'Marketing',
-            'location' => 'Addis Ababa, Ethiopia',
-            'employment_type' => 'full-time',
-            'description' => '<p>Grow Fortix brands and products through clear digital marketing. You will help more people discover our platforms and services across Ethiopia.</p>',
-            'requirements' => '<ul><li>Experience with SEO, social media, and content marketing</li><li>Comfortable with analytics and simple reporting</li><li>Creative thinking with careful attention to detail</li></ul>',
-            'apply_email' => 'careers@fortixtech.com',
-            'is_active' => true,
-            'sort_order' => 2,
-        ]);
+        JobOpening::query()->updateOrCreate(
+            ['title' => 'Digital Marketing Specialist'],
+            [
+                'department' => 'Marketing',
+                'location' => 'Addis Ababa, Ethiopia',
+                'employment_type' => 'full-time',
+                'description' => '<p>Grow Fortix brands and products through clear digital marketing. You will help more people discover our platforms and services across Ethiopia.</p>',
+                'requirements' => '<ul><li>Experience with SEO, social media, and content marketing</li><li>Comfortable with analytics and simple reporting</li><li>Creative thinking with careful attention to detail</li></ul>',
+                'apply_email' => 'careers@fortixtech.com',
+                'is_active' => true,
+                'sort_order' => 2,
+            ]
+        );
     }
 }

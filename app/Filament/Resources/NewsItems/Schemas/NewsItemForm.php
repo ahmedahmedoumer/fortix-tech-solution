@@ -39,6 +39,7 @@ class NewsItemForm
                             ->columnSpanFull(),
                         FileUpload::make('image')
                             ->image()
+                            ->disk('public')
                             ->directory('news'),
                         DateTimePicker::make('published_at')
                             ->default(now()),

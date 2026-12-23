@@ -17,6 +17,7 @@ class ProductsTable
         return $table
             ->columns([
                 ImageColumn::make('image')
+                    ->disk('public')
                     ->circular(),
                 TextColumn::make('name')
                     ->searchable()

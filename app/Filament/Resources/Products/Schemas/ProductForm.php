@@ -17,7 +17,8 @@ class ProductForm
     {
         return $schema
             ->components([
-                Section::make('Product Information')
+                Section::make('Software Product')
+                    ->description('Showcase Fortix platforms and client solutions on the website.')
                     ->columns(2)
                     ->schema([
                         TextInput::make('name')
@@ -53,6 +54,7 @@ class ProductForm
                             ->placeholder('100+'),
                         FileUpload::make('image')
                             ->image()
+                            ->disk('public')
                             ->directory('products'),
                         TextInput::make('icon')
                             ->placeholder('heroicon name or emoji'),

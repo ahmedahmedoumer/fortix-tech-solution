@@ -38,6 +38,7 @@ class PromotionForm
                             ->label('Background Color'),
                         FileUpload::make('image')
                             ->image()
+                            ->disk('public')
                             ->directory('promotions')
                             ->columnSpanFull(),
                         TextInput::make('link')

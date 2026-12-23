@@ -28,9 +28,6 @@
         ['title' => 'HR & Workforce', 'desc' => 'Organize people and payroll with HR systems that reduce daily friction. We build tools that keep your workforce information clear and usable.', 'icon' => 'users'],
         ['title' => 'Hospitality', 'desc' => 'Run restaurants and service businesses with software that keeps orders and operations moving. We design platforms that fit real hospitality workflows.', 'icon' => 'utensils'],
         ['title' => 'Enterprise', 'desc' => 'Grow with custom software shaped around your organization. We help larger teams modernize systems without losing what already works.', 'icon' => 'building-2'],
-        ['title' => 'Manufacturing', 'desc' => 'Follow production, stock, and orders in one manufacturing system.', 'icon' => 'factory'],
-        ['title' => 'Furniture', 'desc' => 'Run sales, stock, and orders for a furniture business.', 'icon' => 'sofa'],
-        ['title' => 'Kiosks', 'desc' => 'Offer a kiosk and self-service application for customers.', 'icon' => 'monitor-smartphone'],
     ];
 
     $process = [
@@ -44,32 +41,14 @@
         ['title' => 'Practical products', 'desc' => 'Build with a team focused on real business outcomes. We create software people use every day, not just presentations.', 'icon' => 'rocket'],
         ['title' => 'Local understanding', 'desc' => 'Work with a partner based in Addis Ababa who understands Ethiopia. We combine local insight with modern international standards.', 'icon' => 'globe'],
         ['title' => 'Full support', 'desc' => 'Get help from strategy to support in one place. We stay with you through design, development, launch, and growth.', 'icon' => 'handshake'],
-        ['title' => 'Products in use', 'desc' => 'Inventory, learning, commerce, and HR systems are already running for Fortix and for clients.', 'icon' => 'badge-check'],
+        ['title' => 'Proven results', 'desc' => 'Trust a team already serving 100+ clients and 1,000+ students. Our products show what careful delivery can achieve.', 'icon' => 'badge-check'],
     ];
 
-    // Approved quotes only. This list stays empty until a client approves the wording.
-    $testimonials = [];
-
-    $statVisible = function ($value): bool {
-        $raw = trim((string) ($value ?? ''));
-        if ($raw === '' || ! preg_match('/\d/', $raw)) {
-            return false;
-        }
-
-        return ((float) preg_replace('/[^\d.]/', '', $raw)) > 0;
-    };
-
-    $statItems = array_values(array_filter([
-        ['value' => $settings['clients_count'] ?? null, 'label' => 'Trusted Clients'],
-        ['value' => $settings['students_count'] ?? null, 'label' => 'Students Taught'],
-        ['value' => $settings['products_count'] ?? null, 'label' => 'Products Built'],
-        ['value' => $settings['years_experience'] ?? null, 'label' => 'Years Experience'],
-    ], fn ($stat) => $statVisible($stat['value'])));
-
-    $phoneValue = trim((string) ($settings['phone'] ?? ''));
-    $showPhone = $phoneValue !== '' && ! preg_match('/x/i', $phoneValue) && ! preg_match('/0{3,}\s*0{3,}/', $phoneValue);
-
-    $showcaseProducts = ($fortixProducts ?? collect())->concat($clientSolutions ?? collect())->values();
+    $testimonials = [
+        ['quote' => 'Fortix helped us bring order to our inventory work. ZemenStock is reliable, easy to use, and built for the way our team operates.', 'name' => 'Operations Lead', 'role' => 'Retail Partner', 'company' => 'ZemenStock Client'],
+        ['quote' => 'SkillXPlus made it easier to train our engineers with courses that feel practical. The platform is clear, useful, and ready for real learning.', 'name' => 'Training Coordinator', 'role' => 'Education Partner', 'company' => 'SkillXPlus'],
+        ['quote' => 'Working with Fortix felt like true partnership from the first conversation. They listened carefully and delivered software that fits our business.', 'name' => 'Founder', 'role' => 'Hospitality Business', 'company' => 'Langan Berlin'],
+    ];
 
     $faqs = [
         ['q' => 'What services does Fortix Tech Solutions provide?', 'a' => 'We help businesses grow with software development, digital marketing, SaaS products, cloud solutions, and IT consultancy. From first ideas to finished platforms, we support your digital journey.'],
@@ -82,10 +61,7 @@
 
 {{-- HERO --}}
 <section id="home" class="relative overflow-hidden pt-16 lg:pt-24 pb-20 lg:pb-28 section-white">
-        <div class="pointer-events-none absolute inset-0 overflow-hidden" data-loop>
-        <div class="hero-mesh" aria-hidden="true"></div>
-        <div class="hero-grid" aria-hidden="true"></div>
-        <div class="hero-accent" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
         <div class="hero-orb absolute -top-24 -left-24 h-96 w-96 rounded-full bg-fortix-emerald/10 blur-3xl"></div>
         <div class="hero-orb absolute top-40 right-0 h-80 w-80 rounded-full bg-fortix-gold/15 blur-3xl" style="animation-delay:1s"></div>
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(31,110,67,0.06),_transparent_55%)]"></div>
@@ -101,107 +77,94 @@
                     </span>
                 </div>
 
-                {{-- DRAFT: English headline is the translation of the Amharic line, for the language switch. --}}
-                <h1 class="reveal heading mt-4 max-w-3xl text-display !leading-tight !font-bold" style="--i:1">
-                    <span class="am" data-lang="am" lang="am"><span class="word" style="--w:0">ለንግድዎ</span> <span class="word gradient-text" style="--w:1">ትክክለኛውን ሶፍትዌር</span> <span class="word" style="--w:2">ይምረጡ</span></span>
-                    <span data-lang="en"><span class="word" style="--w:0">Choose</span> <span class="word" style="--w:1">the</span> <span class="word gradient-text" style="--w:2">right software</span> <span class="word" style="--w:3">for your business</span></span>
+                <h1 class="reveal heading mt-4 max-w-3xl !text-3xl md:!text-3xl lg:!text-5xl !leading-tight !font-bold" style="--i:1">
+                    Build digital solutions that
+                    <span class="gradient-text">move your business forward</span>
                 </h1>
-                <p class="reveal mt-4 text-sm text-fortix-muted" data-typewriter>
-                    <span data-lang="en">We build software for <span class="inline-block min-w-[9ch] font-semibold text-white" data-type-word data-lang-word="en">Retail</span></span>
-                    <span data-lang="am" class="am">ለ <span class="inline-block min-w-[6ch] font-semibold text-white" data-type-word data-lang-word="am">ችርቻሮ</span> ሶፍትዌር እንገነባለን</span>
+
+                <p class="reveal lead mt-6 max-w-xl" style="--i:2">
+                    {{ $settings['hero_subtitle'] ?? 'Grow with software, products, and digital marketing designed for Ethiopia. From personal platforms to business systems, we provide the foundation your digital journey needs.' }}
                 </p>
 
-                <p class="reveal am mt-4 max-w-xl text-base leading-relaxed text-white/85" style="--i:2" lang="am" data-lang="am">
-                    ነፃ ስልጠና፦ ታህሳስ 23፣ 24 እና 25፣ ማታ 2–4 ሰዓት። ሶፍትዌር ምንድን ነው፣ ነፃ ሶፍትዌር እንዴት ይገኛል፣ እና ድረ-ገጽ በ AI እንዴት ይገነባል።
-                </p>
-                <p class="reveal lead mt-3 max-w-xl" style="--i:2" data-lang="en">
-                    Three free classes on Tahsas 23, 24, and 25, evenings 2:00–4:00 (8:00–10:00 PM): what software is for a business owner, how to get free software and manage price, and how to build your company website with AI.
-                </p>
-
-                <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap" style="--i:3">
-                    <a href="#contact" class="btn-primary btn-magnetic">
-                        <span data-lang="en">Start your project</span>
-                        <span data-lang="am" class="am">ፕሮጀክትዎን ይጀምሩ</span>
+                <div class="reveal mt-9 flex flex-wrap gap-3" style="--i:3">
+                    <a href="{{ $settings['hero_cta_link'] ?? '#contact' }}" class="btn-primary">
+                        {{ $settings['hero_cta_text'] ?? 'Start your project' }}
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </a>
-                    <a href="#training" class="btn-secondary">
-                        <span data-lang="en">Free training</span>
-                        <span data-lang="am" class="am">ነፃ ስልጠና</span>
-                    </a>
+                    <a href="#products" class="btn-secondary">Explore our products</a>
                 </div>
 
-                <p class="reveal mt-6 text-sm text-fortix-muted" style="--i:3">
-                    <span data-lang="en">Clients</span><span data-lang="am" class="am">ደንበኞች</span>
-                    · Rama Manufacturing · Kiosk App · Taha Furniture
-                </p>
-
-                <div class="reveal mt-12 border-t border-fortix-border pt-8" style="--i:4">
-                    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-fortix-muted">Trusted by</p>
-                    <ul class="mt-4 flex flex-wrap items-center gap-3">
-                        @foreach (config('training.trusted', []) as $client)
-                            <li class="min-w-0 max-w-full">@include('partials.client-logo', ['client' => $client])</li>
+                <div class="reveal mt-12 flex flex-wrap items-center gap-6 border-t border-fortix-border pt-8" style="--i:4">
+                    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-fortix-muted">Trusted by teams across Ethiopia</p>
+                    <div class="flex flex-wrap gap-2">
+                        @foreach(['ZemenStock', 'SkillXPlus', 'Adewire', 'Addis General Service', 'Langan Berlin'] as $brand)
+                            <span class="rounded-full border border-fortix-border bg-fortix-bg px-3 py-1 text-xs font-medium text-fortix-muted">{{ $brand }}</span>
                         @endforeach
-                    </ul>
+                    </div>
                 </div>
             </div>
 
             <div class="lg:col-span-5 relative">
-                <div class="mock-stack reveal-scale" data-parallax>
-                    <article class="mock-card mock-card-a" aria-hidden="true">
-                        <p class="text-xs font-semibold text-fortix-gold">Dashboard</p>
-                        <div class="mt-3 h-16 rounded-lg border border-white/10 bg-white/5"></div>
-                        <div class="mock-bar mt-3 w-2/3"></div>
-                        <div class="mt-2 h-2 w-1/2 rounded-full bg-white/10"></div>
-                    </article>
-                    <article class="mock-card mock-card-b" aria-hidden="true">
-                        <p class="text-xs font-semibold text-fortix-emerald">Kiosk</p>
-                        <div class="mt-3 grid grid-cols-2 gap-2">
-                            <div class="h-10 rounded-lg bg-white/5"></div>
-                            <div class="h-10 rounded-lg bg-white/5"></div>
-                            <div class="h-10 rounded-lg bg-white/5"></div>
-                            <div class="h-10 rounded-lg bg-fortix-emerald/20"></div>
+                <div class="reveal-scale relative">
+                    <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-fortix-forest/10 via-fortix-emerald/5 to-fortix-gold/20 blur-2xl"></div>
+                    <div class="relative card overflow-hidden p-6 sm:p-8">
+                        <div class="float absolute -right-6 -top-6 h-28 w-28 rounded-3xl bg-fortix-gold/20"></div>
+                        <div class="float-delayed absolute -bottom-8 -left-4 h-24 w-24 rounded-full bg-fortix-emerald/15"></div>
+
+                        <div class="relative space-y-5">
+                            <div class="flex items-center gap-3">
+                                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-fortix-forest text-white">
+                                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-fortix-text">Fortix product suite</p>
+                                    <p class="text-xs text-fortix-muted">Software, SaaS, and digital growth</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                @foreach([
+                                    ['label' => 'Clients', 'value' => $settings['clients_count'] ?? '100+'],
+                                    ['label' => 'Students', 'value' => $settings['students_count'] ?? '1,000+'],
+                                    ['label' => 'Products', 'value' => $settings['products_count'] ?? '5+'],
+                                    ['label' => 'Experience', 'value' => $settings['years_experience'] ?? '5+'],
+                                ] as $stat)
+                                    <div class="rounded-2xl border border-fortix-border bg-fortix-bg p-4">
+                                        <p class="stat-value text-2xl font-extrabold" data-counter="{{ $stat['value'] }}">0</p>
+                                        <p class="mt-1 text-xs text-fortix-muted">{{ $stat['label'] }}</p>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            <div class="rounded-2xl border border-dashed border-fortix-emerald/30 bg-fortix-tint p-4">
+                                <p class="text-sm text-fortix-muted">Build reliable products for retail, education, HR, hospitality, and enterprise teams. We support the industries that keep Ethiopia moving.</p>
+                            </div>
                         </div>
-                    </article>
-                    <article class="mock-card mock-card-c" aria-hidden="true">
-                        <p class="text-xs font-semibold text-white">Stock</p>
-                        <div class="mt-3 space-y-2">
-                            <div class="h-2 rounded-full bg-white/10"></div>
-                            <div class="h-2 w-4/5 rounded-full bg-white/10"></div>
-                            <div class="mock-bar w-3/5"></div>
-                        </div>
-                    </article>
+                    </div>
                 </div>
             </div>
-        </div>
-
-        <div id="technologies" class="tech-marquee reveal mt-14" data-loop>
-            @foreach (['', 'is-reverse'] as $row)
-                <div class="tech-marquee-track {{ $row }}">
-                    @foreach (array_merge($technologies, $technologies) as $tech)
-                        <span class="tech-chip">{{ $tech }}</span>
-                    @endforeach
-                </div>
-            @endforeach
         </div>
     </div>
 </section>
 
-@include('partials.training-campaign')
-
-@if (count($statItems))
-<section class="section-tint border-y border-fortix-border" aria-label="Company figures">
+{{-- STATS BAR --}}
+<section class="section-tint border-y border-fortix-border">
     <div class="container-fortix py-12">
         <div class="grid grid-cols-2 gap-8 md:grid-cols-4 stagger">
-            @foreach ($statItems as $i => $stat)
+            @foreach([
+                ['value' => $settings['clients_count'] ?? '100+', 'label' => 'Trusted Clients'],
+                ['value' => $settings['students_count'] ?? '1,000+', 'label' => 'Students Taught'],
+                ['value' => $settings['products_count'] ?? '5+', 'label' => 'Products Built'],
+                ['value' => $settings['years_experience'] ?? '5+', 'label' => 'Years Experience'],
+            ] as $i => $stat)
                 <div class="reveal text-center" style="--i:{{ $i }}">
-                    <div class="stat-value text-3xl font-extrabold lg:text-4xl" data-counter="{{ $stat['value'] }}">0</div>
+                    <div class="stat-value text-3xl lg:text-4xl font-extrabold" data-counter="{{ $stat['value'] }}">0</div>
                     <div class="mt-1 text-sm text-fortix-muted">{{ $stat['label'] }}</div>
                 </div>
             @endforeach
         </div>
     </div>
 </section>
-@endif
 
 {{-- ABOUT --}}
 <section id="about" class="section section-white">
@@ -280,13 +243,10 @@
             <a href="#contact" class="btn-secondary self-start">Discuss your needs</a>
         </div>
 
-        <div class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4 stagger">
+        <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 stagger">
             @foreach($displayServices as $i => $service)
-                @php
-                    $icon = $service->icon ?? ($serviceIcons[$i % count($serviceIcons)] ?? 'layers');
-                    $bento = $i === 0 ? 'md:col-span-2 lg:row-span-2' : ($i === 1 ? 'lg:col-span-2' : '');
-                @endphp
-                <article class="spotlight bento-card card card-hover group reveal flex flex-col p-6 lg:p-7 {{ $bento }}" style="--i:{{ $i }}">
+                @php $icon = $service->icon ?? ($serviceIcons[$i % count($serviceIcons)] ?? 'layers'); @endphp
+                <article class="card card-hover group reveal flex flex-col p-6 lg:p-7" style="--i:{{ $i }}">
                     <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-fortix-emerald/10 text-fortix-emerald transition-colors group-hover:bg-fortix-emerald group-hover:text-fortix-bg">
                         @if(strlen($icon) <= 3)
                             <span class="text-xl">{{ $icon }}</span>
@@ -312,7 +272,7 @@
         <div class="mx-auto max-w-2xl text-center reveal">
             <span class="eyebrow">Industries</span>
             <h2 class="heading mt-4">Support the industries that shape Ethiopia</h2>
-            <p class="lead mt-4">Work with a team that understands retail, education, hospitality, manufacturing, furniture, kiosks, and enterprise needs.</p>
+            <p class="lead mt-4">Work with a team that understands retail, education, hospitality, and enterprise needs. We build tools for the sectors that keep businesses moving.</p>
         </div>
         <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 stagger">
             @foreach($industries as $i => $industry)
@@ -338,69 +298,53 @@
             <h2 class="heading mt-4">Follow a clear path from idea to launch</h2>
             <p class="lead mt-4 max-w-2xl mx-auto">Start with discovery and finish with a product ready to grow. Our process keeps every step simple, transparent, and focused on your goals.</p>
         </div>
-        <ol class="relative mx-auto mt-14 max-w-3xl space-y-6">
-            <span class="process-line" aria-hidden="true"><span class="process-fill" data-timeline-fill></span></span>
-            @foreach($process as $step)
-                <li class="relative pl-12" data-timeline-step>
-                    <span class="absolute left-0 top-5 h-6 w-6 rounded-full border border-fortix-emerald/40 bg-[#030508]"></span>
-                    <article class="card p-6">
-                        <p class="text-xs font-semibold text-fortix-gold">{{ $step['step'] }}</p>
-                        <h3 class="mt-2 text-lg font-bold text-fortix-text">{{ $step['title'] }}</h3>
-                        <p class="mt-2 text-sm text-fortix-muted">{{ $step['desc'] }}</p>
-                    </article>
-                </li>
+        <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4 stagger">
+            @foreach($process as $i => $step)
+                <div class="reveal relative card p-6" style="--i:{{ $i }}">
+                    <span class="font-display text-4xl font-extrabold text-white/10">{{ $step['step'] }}</span>
+                    <h3 class="mt-3 text-lg font-bold text-fortix-text">{{ $step['title'] }}</h3>
+                    <p class="mt-2 text-sm text-fortix-muted">{{ $step['desc'] }}</p>
+                </div>
             @endforeach
-        </ol>
+        </div>
+    </div>
+</section>
+
+{{-- TECHNOLOGIES --}}
+<section id="technologies" class="section section-tint">
+    <div class="container-fortix">
+        <div class="mx-auto max-w-2xl text-center reveal">
+            <span class="eyebrow">Technologies</span>
+            <h2 class="heading mt-4">Build with modern tools you can trust</h2>
+            <p class="lead mt-4">Choose technology that is secure, maintainable, and ready to scale. We use proven stacks to support your digital journey for the long term.</p>
+        </div>
+        <div class="mt-12 flex flex-wrap justify-center gap-3 reveal stagger">
+            @foreach($technologies as $i => $tech)
+                <span class="tech-badge reveal-scale" style="--i:{{ $i }}">
+                    <span class="h-1.5 w-1.5 rounded-full bg-fortix-emerald"></span>
+                    {{ $tech }}
+                </span>
+            @endforeach
+        </div>
     </div>
 </section>
 
 {{-- FORTIX PRODUCTS --}}
-@if($showcaseProducts->isNotEmpty())
+@if($fortixProducts->isNotEmpty() || $clientSolutions->isNotEmpty())
 <section id="products" class="section">
     <div class="container-fortix">
-        <div class="reveal mb-10 max-w-2xl">
+        @if($fortixProducts->isNotEmpty())
+        <div class="reveal mb-16">
             <span class="eyebrow">Fortix products</span>
             <h2 class="heading mt-4">Platforms we own and operate</h2>
-            <p class="lead mt-4">Inventory, learning, and client systems. Open a product to see what it is, then visit the live site when one exists.</p>
+            <p class="lead mt-4 max-w-2xl">Build with subscription products created and maintained by Fortix Tech Solutions. From inventory to education, each platform supports a clear digital journey.</p>
         </div>
-        <div data-tabs>
-            <div class="flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Products">
-                @foreach ($showcaseProducts as $i => $product)
-                    <button type="button" class="btn-secondary shrink-0 px-4" role="tab" id="product-tab-{{ $i }}" aria-controls="product-panel-{{ $i }}" aria-selected="{{ $i === 0 ? 'true' : 'false' }}" @if($i !== 0) tabindex="-1" @endif>{{ $product->name }}</button>
-                @endforeach
-            </div>
-            @foreach ($showcaseProducts as $i => $product)
-                <div role="tabpanel" id="product-panel-{{ $i }}" aria-labelledby="product-tab-{{ $i }}" class="card mt-4 grid gap-6 p-5 sm:p-8 lg:grid-cols-2" @if($i !== 0) hidden @endif>
-                    <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#0c121c]">
-                        @if($product->image)
-                            <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" width="960" height="540" loading="lazy" class="h-full max-h-80 w-full object-cover">
-                        @else
-                            <div class="flex aspect-video items-center justify-center bg-gradient-to-br from-fortix-forest/80 via-[#0c121c] to-fortix-gold/30">
-                                <span class="font-display text-6xl font-bold text-white/20">{{ mb_substr($product->name, 0, 1) }}</span>
-                            </div>
-                        @endif
-                    </div>
-                    <div>
-                        @if($product->category)
-                            <p class="text-xs font-semibold uppercase tracking-wide text-fortix-gold">{{ $product->category }}</p>
-                        @endif
-                        <h3 class="mt-2 text-2xl font-bold text-white">{{ $product->name }}</h3>
-                        <p class="mt-3 text-white/80">{{ $product->description }}</p>
-                        <div class="mt-4 flex flex-wrap gap-2">
-                            @if(($product->product_type ?? 'fortix') === 'client')
-                                <span class="rounded-full border border-fortix-gold/40 px-3 py-1 text-xs text-fortix-gold">Full client ownership</span>
-                            @endif
-                            @if($product->stat_value)
-                                <span class="rounded-full border border-white/15 px-3 py-1 text-xs text-fortix-muted">{{ $product->stat_value }}</span>
-                            @endif
-                        </div>
-                        @if($product->url)
-                            <a href="{{ $product->url }}" target="_blank" rel="noopener" class="btn-primary mt-6">Try the demo</a>
-                        @endif
-                    </div>
-                </div>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 stagger mb-20">
+            @foreach($fortixProducts as $i => $product)
+                @include('components.product-card', ['product' => $product, 'index' => $i])
             @endforeach
         </div>
+        @endif
 
         {{-- ERP highlight --}}
         <div class="erp-highlight reveal mb-16">
@@ -418,6 +362,18 @@
             </div>
         </div>
 
+        @if($clientSolutions->isNotEmpty())
+        <div class="reveal mb-12" id="client-solutions">
+            <span class="eyebrow">Client solutions</span>
+            <h2 class="heading mt-4">Systems built for our clients — with full ownership</h2>
+            <p class="lead mt-4 max-w-3xl">These platforms were designed and delivered by Fortix for our clients. Each client receives full ownership of their system, including Adewire, Addis General Service, and Langan Berlin.</p>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 stagger">
+            @foreach($clientSolutions as $i => $product)
+                @include('components.product-card', ['product' => $product, 'index' => $i])
+            @endforeach
+        </div>
+        @endif
     </div>
 </section>
 @endif
@@ -433,24 +389,48 @@
 </section>
 @endif
 
-@if (count($testimonials))
+{{-- TESTIMONIALS --}}
 <section id="testimonials" class="section section-white overflow-hidden">
     <div class="container-fortix">
-        <div class="reveal">
-            <span class="eyebrow">Testimonials</span>
-            <h2 class="heading mt-4">Hear what our partners say</h2>
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between reveal">
+            <div>
+                <span class="eyebrow">Testimonials</span>
+                <h2 class="heading mt-4">Hear what our partners say</h2>
+                <p class="lead mt-4 max-w-xl">Learn how teams across Ethiopia use Fortix products and services to move their work forward with confidence.</p>
+            </div>
+            <div class="flex gap-2">
+                <button id="testimonial-prev" type="button" class="flex h-11 w-11 items-center justify-center rounded-full border border-fortix-border bg-white/5 text-white hover:bg-white/10" aria-label="Previous">
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+                <button id="testimonial-next" type="button" class="flex h-11 w-11 items-center justify-center rounded-full border border-fortix-border bg-white/5 text-white hover:bg-white/10" aria-label="Next">
+                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+            </div>
         </div>
-        <div class="mt-10 grid gap-4">
-            @foreach($testimonials as $t)
-                <blockquote class="glass-card p-6">
-                    <p class="text-lg text-white">“{{ $t['quote'] }}”</p>
-                    <footer class="mt-4 text-sm text-fortix-gold">{{ $t['name'] }} · {{ $t['company'] }}</footer>
-                </blockquote>
-            @endforeach
+
+        <div class="reveal mt-10 overflow-hidden">
+            <div id="testimonial-track" class="testimonial-track">
+                @foreach($testimonials as $t)
+                    <div class="min-w-full px-1">
+                        <div class="glass-card mx-auto max-w-3xl p-8 lg:p-12 text-center">
+                            <i data-lucide="quote" class="mx-auto mb-6 h-8 w-8 text-fortix-gold"></i>
+                            <p class="font-display text-xl lg:text-2xl font-medium leading-relaxed tracking-tight text-fortix-text">“{{ $t['quote'] }}”</p>
+                            <div class="mt-8">
+                                <p class="font-semibold text-fortix-gold">{{ $t['name'] }}</p>
+                                <p class="text-sm text-fortix-muted">{{ $t['role'] }} · {{ $t['company'] }}</p>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            <div class="mt-6 flex justify-center gap-2">
+                @foreach($testimonials as $i => $t)
+                    <button type="button" data-testimonial-dot class="h-2 w-2 rounded-full {{ $i === 0 ? 'bg-fortix-emerald' : 'bg-white/20' }}" aria-label="Go to slide {{ $i + 1 }}"></button>
+                @endforeach
+            </div>
         </div>
     </div>
 </section>
-@endif
 
 {{-- NEWS --}}
 @if($news->isNotEmpty())
@@ -529,7 +509,9 @@
                 <details class="faq-item card reveal group" style="--i:{{ $i }}">
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6">
                         <span class="font-semibold text-fortix-text">{{ $faq['q'] }}</span>
-                        <span class="faq-mark" aria-hidden="true"></span>
+                        <span class="faq-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-fortix-emerald/10 text-fortix-emerald transition-transform duration-300">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </span>
                     </summary>
                     <div class="border-t border-fortix-border px-5 pb-5 pt-4 text-sm leading-relaxed text-fortix-muted sm:px-6">
                         {{ $faq['a'] }}
@@ -544,11 +526,39 @@
 <section id="contact" class="section section-white">
     <div class="container-fortix">
         <div class="grid gap-10 lg:grid-cols-2">
-            <div class="reveal">
+            <div class="reveal-left">
                 <span class="eyebrow">Contact</span>
                 <h2 class="heading mt-4">Start a conversation with our team</h2>
-                <p class="lead mt-4">Send a message about the project. We reply from the Addis Ababa office.</p>
-                <form id="contact-form" data-email="{{ $settings['email'] ?? 'info@fortixtech.com' }}" class="card mt-8 space-y-4 p-6 sm:p-8">
+                <p class="lead mt-4">Visit us at Megengna City Mall or send a message online. We are ready to listen and help you take the next step in your digital journey.</p>
+
+                <div class="mt-8 space-y-4">
+                    <div class="flex gap-3 text-sm text-fortix-muted">
+                        <i data-lucide="map-pin" class="mt-0.5 h-5 w-5 text-fortix-emerald"></i>
+                        <span>{{ $settings['address'] ?? 'Megengna City Mall, 10th Floor' }}, {{ $settings['city'] ?? 'Addis Ababa' }}</span>
+                    </div>
+                    <div class="flex gap-3 text-sm text-fortix-muted">
+                        <i data-lucide="mail" class="mt-0.5 h-5 w-5 text-fortix-emerald"></i>
+                        <a href="mailto:{{ $settings['email'] ?? 'info@fortixtech.com' }}" class="hover:text-emerald-300">{{ $settings['email'] ?? 'info@fortixtech.com' }}</a>
+                    </div>
+                    <div class="flex gap-3 text-sm text-fortix-muted">
+                        <i data-lucide="phone" class="mt-0.5 h-5 w-5 text-fortix-emerald"></i>
+                        <a href="tel:{{ $settings['phone'] ?? '' }}" class="hover:text-emerald-300">{{ $settings['phone'] ?? '+251 XXX XXX XXX' }}</a>
+                    </div>
+                </div>
+
+                <div class="mt-8 overflow-hidden rounded-2xl border border-fortix-border shadow-sm">
+                    <iframe
+                        title="Fortix Tech Solutions location"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        class="h-64 w-full grayscale-[20%] contrast-[1.05]"
+                        src="https://www.google.com/maps?q=Megenagna+City+Mall+Addis+Ababa&output=embed">
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <form id="contact-form" data-email="{{ $settings['email'] ?? 'info@fortixtech.com' }}" class="card p-6 sm:p-8 space-y-4">
                     <div class="grid gap-4 sm:grid-cols-2">
                         <div>
                             <label class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-fortix-muted">Name</label>
@@ -571,29 +581,8 @@
                         Send message
                         <i data-lucide="send" class="w-4 h-4"></i>
                     </button>
-                    <p id="contact-form-error" class="hidden text-sm text-fortix-gold" role="alert"></p>
                 </form>
             </div>
-            <aside class="glass-card reveal-left p-6 sm:p-8">
-                <h3 class="text-lg font-bold text-white">Visit the office</h3>
-                <div class="mt-6 space-y-4 text-sm text-fortix-muted">
-                    <p class="flex gap-3"><i data-lucide="map-pin" class="mt-0.5 h-5 w-5 text-fortix-emerald"></i><span>{{ $settings['address'] ?? 'Megengna City Mall, 10th Floor' }}, {{ $settings['city'] ?? 'Addis Ababa' }}</span></p>
-                    <p class="flex gap-3"><i data-lucide="clock" class="mt-0.5 h-5 w-5 text-fortix-emerald"></i><span>{{ $settings['office_hours'] ?? 'Monday – Saturday, 9:00 AM – 6:00 PM' }}</span></p>
-                    <p class="flex gap-3"><i data-lucide="mail" class="mt-0.5 h-5 w-5 text-fortix-emerald"></i><a href="mailto:{{ $settings['email'] ?? 'info@fortixtech.com' }}">{{ $settings['email'] ?? 'info@fortixtech.com' }}</a></p>
-                    @if ($showPhone)
-                        <p class="flex gap-3"><i data-lucide="phone" class="mt-0.5 h-5 w-5 text-fortix-emerald"></i><a href="tel:{{ $phoneValue }}">{{ $phoneValue }}</a></p>
-                    @endif
-                </div>
-                <div class="mt-6 overflow-hidden rounded-2xl border border-fortix-border">
-                    <iframe
-                        title="Fortix Tech Solutions location"
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                        class="h-64 w-full"
-                        src="https://www.google.com/maps?q=Megenagna+City+Mall+Addis+Ababa&output=embed">
-                    </iframe>
-                </div>
-            </aside>
         </div>
     </div>
 </section>

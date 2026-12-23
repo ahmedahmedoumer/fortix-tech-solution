@@ -52,6 +52,7 @@ class PageSectionForm
                             ->columnSpanFull(),
                         FileUpload::make('image')
                             ->image()
+                            ->disk('public')
                             ->directory('sections'),
                         TextInput::make('sort_order')
                             ->numeric()
