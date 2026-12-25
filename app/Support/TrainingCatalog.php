@@ -95,7 +95,7 @@ class TrainingCatalog
             return null;
         }
 
-        $end = $start->copy()->addHours(self::durationHours($session));
+        $end = $start->copy()->addMinutes(self::durationMinutes($session));
         $dates = $start->copy()->utc()->format('Ymd\THis\Z').'/'.$end->copy()->utc()->format('Ymd\THis\Z');
         $details = trim($session['title_am']."\n".$session['title_en']."\nDuration: ".$session['duration']);
 
@@ -113,12 +113,12 @@ class TrainingCatalog
     public static function ics(array $session): string
     {
         $start = $session['starts_at'];
-        $end = $start->copy()->utc()->addHours(self::durationHours($session));
+        $end = $start->copy()->utc()->addMinutes(self::durationMinutes($session));
         $stamp = now()->utc()->format('Ymd\THis\Z');
-        $uid = $session['id'].'@fortixtech.com';
+        $uid = $session['id'].'@fortixtechsolution.com';
         $summary = self::escapeIcs($session['title_en'].' / '.$session['title_am']);
         $description = self::escapeIcs(trim(
-            "Duration: {$session['duration']}\n".($session['platform_link'] !== '' ? $session['platform_link'] : 'Platform link: [ADD PLATFORM LINK]')
+            "Duration: {$session['duration']}\n".$session['platform_link']
         ));
 
         return implode("\r\n", [
@@ -187,11 +187,11 @@ class TrainingCatalog
     /**
      * @param  array<string, mixed>  $session
      */
-    private static function durationHours(array $session): int
+    private static function durationMinutes(array $session): int
     {
-        $hours = (int) ($session['duration_hours'] ?? 2);
+        $minutes = $session['duration_minutes'] ?? (int) ($session['duration_hours'] ?? 2) * 60;
 
-        return max(1, $hours);
+        return max(1, (int) $minutes);
     }
 
     private static function parseStart(mixed $value): ?Carbon

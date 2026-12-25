@@ -13,12 +13,12 @@
     <meta property="og:title" content="@yield('title', $settings['meta_title'] ?? 'Fortix Tech Solutions')">
     <meta property="og:description" content="@yield('description', $settings['meta_description'] ?? 'Software and technology solutions in Addis Ababa, Ethiopia')">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('images/image.png') }}">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="{{ trim($__env->yieldContent('og_image', asset('images/image.png'))) }}">
+    <meta name="twitter:card" content="@yield('twitter_card', 'summary')">
     <meta name="twitter:title" content="@yield('title', $settings['meta_title'] ?? 'Fortix Tech Solutions')">
     <meta name="twitter:description" content="@yield('description', $settings['meta_description'] ?? 'Software and technology solutions in Addis Ababa, Ethiopia')">
-    <meta name="twitter:image" content="{{ asset('images/image.png') }}">
-    <link rel="icon" href="{{ asset('images/image.png') }}" type="image/png">
+    <meta name="twitter:image" content="{{ trim($__env->yieldContent('og_image', asset('images/image.png'))) }}">
+    <link rel="icon" href="{{ asset('images/fortix-icon.png') }}" type="image/png">
     <script>
         try {
             var storedLang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('fortix-lang');
@@ -26,7 +26,7 @@
             var reduce = localStorage.getItem('fortix-reduce') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (reduce) document.documentElement.dataset.reduce = '1';
             else document.documentElement.classList.add('js-motion');
-            if (!reduce && !sessionStorage.getItem('fortix-intro')) {
+            if (!reduce && innerWidth >= 768 && !sessionStorage.getItem('fortix-intro')) {
                 document.documentElement.classList.add('show-intro');
                 setTimeout(function () {
                     document.documentElement.classList.remove('show-intro');
@@ -35,17 +35,17 @@
             }
         } catch (e) {}
     </script>
+    @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @php
-        $orgPhone = trim((string) ($settings['phone'] ?? ''));
-        $orgPhoneOk = $orgPhone !== '' && ! preg_match('/x/i', $orgPhone) && ! preg_match('/0{3,}\s*0{3,}/', $orgPhone);
+        $orgPhone = \App\Support\Contact::phone();
         $org = [
             '@context' => 'https://schema.org',
             '@type' => 'Organization',
             'name' => $settings['company_name'] ?? 'Fortix Tech Solutions',
             'url' => url('/'),
             'logo' => asset('images/image.png'),
-            'email' => $settings['email'] ?? 'info@fortixtech.com',
+            'email' => \App\Support\Contact::email(),
             'address' => [
                 '@type' => 'PostalAddress',
                 'streetAddress' => $settings['address'] ?? 'Megengna City Mall, 10th Floor',
@@ -53,7 +53,7 @@
                 'addressCountry' => $settings['country'] ?? 'Ethiopia',
             ],
         ];
-        if ($orgPhoneOk) {
+        if ($orgPhone) {
             $org['telephone'] = $orgPhone;
         }
     @endphp
@@ -106,7 +106,7 @@
     <div id="mobile-overlay" class="mobile-overlay"></div>
     <aside id="mobile-drawer" class="mobile-drawer p-6 flex flex-col">
         <div class="flex items-center justify-between mb-8">
-            <img src="{{ asset('images/image.png') }}" alt="Fortix" class="h-9 w-auto object-contain">
+            <img src="{{ asset('images/fortix-logo-dark.webp') }}" alt="Fortix" class="h-9 w-auto object-contain">
             <button id="mobile-menu-close" type="button" class="rounded-full p-2 hover:bg-white/10" aria-label="Close menu">
                 <i data-lucide="x" class="w-5 h-5 text-white"></i>
             </button>
@@ -120,7 +120,11 @@
                 </a>
             @endforeach
         </nav>
-        <a href="#contact" class="btn-primary mt-auto">Contact Us</a>
+        @if (\App\Support\LiveSession::enabled())
+            <a href="{{ route('home') }}#register" class="btn-primary mt-auto"><x-t :text="config('live_session.hero.register')" /></a>
+        @else
+            <a href="{{ route('home') }}#contact" class="btn-primary mt-auto">Contact Us</a>
+        @endif
     </aside>
     @include('partials.contact-dock')
 

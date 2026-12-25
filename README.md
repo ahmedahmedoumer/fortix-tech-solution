@@ -19,7 +19,7 @@ Built with **Laravel 13**, **Tailwind CSS 4**, and **Filament 4** admin panel.
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.4.1+ (required by the locked Composer packages)
 - Composer
 - Node.js 18+
 - SQLite (default) or MySQL
@@ -60,6 +60,21 @@ Visit:
 - **Password:** password
 
 > Change the admin password after first login.
+
+## Free live session
+
+All session text (EN/አማ), the date, live link, teachers, gifts, testimonials and FAQ are in
+`config/live_session.php`. Empty values are hidden on the website.
+
+1. Set `name`, `starts_at` (Addis Ababa time, `2027-01-10 14:00`) and `join_url`.
+2. Run `php artisan optimize:clear && php artisan optimize`, or push to `master`.
+3. See registrations at `/admin/live-session-registrations` and export them to Excel or CSV.
+4. For the next session, change `id` and `starts_at`. Set `enabled` to `false` to hide the session.
+
+Links for ads can preselect the audience: `/?lang=am&audience=student#register` or
+`/?lang=am&audience=business_owner#register`.
+
+Confirmation emails are sent only after a real `MAIL_MAILER` is set in `.env`.
 
 ## Admin Panel Sections
 

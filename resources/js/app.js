@@ -1,3 +1,4 @@
+import { initLiveSession } from './live-session';
 import { initMotionLayer, shake } from './motion';
 import {
     createIcons,
@@ -45,6 +46,11 @@ import {
     GraduationCap,
     Compass,
     Orbit,
+    Briefcase,
+    CalendarDays,
+    Lightbulb,
+    Map as MapIcon,
+    Share2,
 } from 'lucide';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -94,6 +100,11 @@ document.addEventListener('DOMContentLoaded', () => {
             GraduationCap,
             Compass,
             Orbit,
+            Briefcase,
+            CalendarDays,
+            Lightbulb,
+            Map: MapIcon,
+            Share2,
         },
     });
 
@@ -119,6 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initWorkCarousel();
     initRegisterWizard();
     initMotionLayer();
+    initLiveSession();
 });
 
 function initTechNetwork() {
@@ -131,7 +143,8 @@ function initTechNetwork() {
     let nodes = [];
     let animationId = null;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    // The moving background is skipped on phones: it costs battery and data time for no content.
+    if (prefersReduced || window.innerWidth < 768) return;
 
     let paused = false;
 
@@ -515,7 +528,7 @@ function initContactForm() {
             return;
         }
         if (error) error.classList.add('hidden');
-        const to = form.dataset.email || 'info@fortixtech.com';
+        const to = form.dataset.email || 'info@fortixtechsolution.com';
         const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
         window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });

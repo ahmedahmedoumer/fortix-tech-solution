@@ -46,8 +46,9 @@ class WebsiteSeeder extends Seeder
             ['group' => 'contact', 'key' => 'city', 'value' => 'Addis Ababa', 'type' => 'text', 'label' => 'City'],
             ['group' => 'contact', 'key' => 'country', 'value' => 'Ethiopia', 'type' => 'text', 'label' => 'Country'],
             ['group' => 'contact', 'key' => 'office_hours', 'value' => 'Monday – Saturday, 9:00 AM – 6:00 PM (Closed Sunday)', 'type' => 'text', 'label' => 'Office Hours'],
-            ['group' => 'contact', 'key' => 'phone', 'value' => '+251 911 000 000', 'type' => 'text', 'label' => 'Phone'],
-            ['group' => 'contact', 'key' => 'email', 'value' => 'info@fortixtech.com', 'type' => 'text', 'label' => 'Email'],
+            ['group' => 'contact', 'key' => 'phone', 'value' => '', 'type' => 'text', 'label' => 'Phone'],
+            ['group' => 'contact', 'key' => 'email', 'value' => 'info@fortixtechsolution.com', 'type' => 'text', 'label' => 'Email'],
+            ['group' => 'social', 'key' => 'telegram', 'value' => 'https://t.me/skillxplus', 'type' => 'text', 'label' => 'Telegram'],
             ['group' => 'seo', 'key' => 'meta_title', 'value' => 'Fortix Tech Solutions | Software and digital solutions in Addis Ababa', 'type' => 'text', 'label' => 'Meta Title'],
             ['group' => 'seo', 'key' => 'meta_description', 'value' => 'Build your digital presence with Fortix Tech Solutions. From software products to marketing and training, we provide the foundation your business journey needs in Addis Ababa, Ethiopia.', 'type' => 'textarea', 'label' => 'Meta Description'],
         ];
@@ -242,7 +243,7 @@ class WebsiteSeeder extends Seeder
                 'employment_type' => 'full-time',
                 'description' => '<p>Build products that support businesses across Ethiopia with our engineering team. You will work on SaaS platforms such as ZemenStock, Adewire, and internal tools that people use every day.</p>',
                 'requirements' => '<ul><li>3+ years experience with Laravel and PHP</li><li>Comfortable with JavaScript and modern frontend tools</li><li>Experience with MySQL or PostgreSQL</li><li>Clear communication and strong problem-solving skills</li></ul>',
-                'apply_email' => 'careers@fortixtech.com',
+                'apply_email' => 'careers@fortixtechsolution.com',
                 'is_active' => true,
                 'sort_order' => 1,
             ]
@@ -256,7 +257,7 @@ class WebsiteSeeder extends Seeder
                 'employment_type' => 'full-time',
                 'description' => '<p>Grow Fortix brands and products through clear digital marketing. You will help more people discover our platforms and services across Ethiopia.</p>',
                 'requirements' => '<ul><li>Experience with SEO, social media, and content marketing</li><li>Comfortable with analytics and simple reporting</li><li>Creative thinking with careful attention to detail</li></ul>',
-                'apply_email' => 'careers@fortixtech.com',
+                'apply_email' => 'careers@fortixtechsolution.com',
                 'is_active' => true,
                 'sort_order' => 2,
             ]

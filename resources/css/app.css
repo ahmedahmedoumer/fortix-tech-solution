@@ -117,7 +117,7 @@ body.site-body {
 }
 
 .nav-link {
-    @apply relative text-[0.9375rem] font-medium text-white/75 transition-colors duration-200;
+    @apply relative inline-flex items-center whitespace-nowrap text-[0.9375rem] font-medium text-white/75 transition-colors duration-200;
 }
 
 .nav-link:hover,
@@ -460,7 +460,9 @@ html.js-motion .reveal-scale.is-visible {
     .hero-accent {
         display: none;
     }
+}
 
+@media (max-width: 1279px) {
     .site-header .btn-primary {
         display: none;
     }
@@ -480,6 +482,90 @@ html.js-motion .reveal-scale.is-visible {
     }
 }
 
+
+/* Live session */
+.section-compact {
+    @apply relative py-12 lg:py-16;
+}
+
+.heading-session {
+    @apply font-display text-2xl font-bold leading-snug text-white sm:text-3xl lg:text-4xl;
+}
+
+.session-headline {
+    font-size: clamp(2.25rem, 7vw, 4.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+/* Ethiopic letters are taller and wider: smaller size, more line height, no tight tracking. */
+.session-headline .am {
+    font-size: 0.86em;
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+.heading-session .am {
+    line-height: 1.5;
+}
+
+.am {
+    letter-spacing: 0;
+}
+
+.field-label {
+    @apply mb-2 block font-semibold text-white;
+}
+
+.field-error {
+    @apply mt-2 rounded-lg bg-red-500/15 px-3 py-2 text-[0.9375rem] text-red-100;
+}
+
+.form-input[aria-invalid="true"] {
+    @apply border-red-400;
+}
+
+.role-option {
+    @apply flex min-h-13 cursor-pointer items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 leading-snug text-white;
+}
+
+.role-option:has(:checked) {
+    @apply border-fortix-emerald bg-fortix-emerald/15;
+}
+
+.role-option:has(:focus-visible) {
+    outline: 2px solid var(--color-fortix-gold);
+    outline-offset: 2px;
+}
+
+.sticky-register {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    transition: transform 200ms var(--ease-fortix), visibility 200ms;
+}
+
+.sticky-register.is-away {
+    transform: translateY(100%);
+    visibility: hidden;
+}
+
+@media (max-width: 767px) {
+    .to-top.is-away {
+        display: none;
+    }
+}
+
+/* Blur behind every card is slow on low-cost phones. */
+@media (max-width: 767px) {
+    .card,
+    .glass-card {
+        backdrop-filter: none;
+        background: #0a1018;
+    }
+}
+
+[hidden] {
+    display: none !important;
+}
 
 html[data-ui-lang="en"] [data-lang="am"] {
     display: none;
