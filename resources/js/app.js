@@ -51,6 +51,8 @@ import {
     Lightbulb,
     Map as MapIcon,
     Share2,
+    TrendingUp,
+    Wrench,
 } from 'lucide';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -105,6 +107,8 @@ document.addEventListener('DOMContentLoaded', () => {
             Lightbulb,
             Map: MapIcon,
             Share2,
+            TrendingUp,
+            Wrench,
         },
     });
 

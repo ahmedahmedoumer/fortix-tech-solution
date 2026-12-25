@@ -1,13 +1,13 @@
 <?php
 
 /*
-| Free live session: every word, date, link and person shown on the homepage.
+| Free live session for business owners: the starting values for the homepage.
 |
-| How to use this file
-| - Every text has an 'en' and an 'am' version.
+| Change these in the admin panel: Free session > Session settings.
+| What you save there wins over this file. "Restore defaults" brings this file back.
+|
+| - Every text has an 'en' and an 'am' version. An empty 'am' shows the English text.
 | - Anything left as null, '' or [] is hidden on the website. Nothing invented is shown.
-| - After editing on the server, run: php artisan optimize:clear && php artisan optimize
-| - For a NEW session, change 'id'. The same phone can then register again.
 */
 
 return [
@@ -18,14 +18,13 @@ return [
     // Letters, numbers and dashes. Registrations are grouped by this value.
     'id' => 'live-session-1',
 
-    // TODO: write the real session name.
     'name' => [
-        'en' => 'Free Live Session: Software and AI',
-        'am' => 'ነፃ የቀጥታ ሴሽን፦ ሶፍትዌር እና AI',
+        'en' => 'Software for Business Owners',
+        'am' => 'ሶፍትዌር ለንግድ ባለቤቶች',
     ],
 
     /*
-    | TODO: set the date. Addis Ababa time, 24-hour clock: 'YYYY-MM-DD HH:MM'.
+    | The date is easiest to set in the admin panel. Addis Ababa time, 24-hour clock: 'YYYY-MM-DD HH:MM'.
     | Both clocks are calculated from this one value:
     |   '2027-01-10 14:00' shows 2:00 PM and 8:00 ከሰዓት
     |   '2027-01-10 20:00' shows 8:00 PM and 2:00 ምሽት
@@ -42,20 +41,19 @@ return [
     'price' => ['en' => 'Free', 'am' => 'ነፃ'],
 
     'hero' => [
-        'eyebrow' => ['en' => 'Free live session', 'am' => 'ነፃ የቀጥታ ሴሽን'],
-        'headline' => [
-            'en' => 'Turn your idea into software.',
-            'am' => 'ሀሳብዎን ወደ ሶፍትዌር ይቀይሩ።',
-        ],
+        'eyebrow' => ['en' => 'Free live session for business owners', 'am' => 'ለንግድ ባለቤቶች የተዘጋጀ ነፃ የቀጥታ ሴሽን'],
+        'headline' => ['en' => 'Choose the right software', 'am' => 'ትክክለኛውን ሶፍትዌር ይምረጡ፣'],
+        // The second line of the headline, in the brand colors.
+        'headline_accent' => ['en' => 'before you spend a birr.', 'am' => 'አንድ ብር ከማውጣትዎ በፊት።'],
         'sub' => [
-            'en' => 'A free live session: Is learning software still worth it today? Where do I start? How do I use AI?',
-            'am' => 'ነፃ የቀጥታ ሴሽን፦ ሶፍትዌር መማር ዛሬም ያዋጣል? ከየት ልጀምር? AI እንዴት ልጠቀም?',
+            'en' => 'Learn how software is made, what your business really needs, what to check before you buy, which tools are free, and how to build your own system.',
+            'am' => 'ሶፍትዌር እንዴት እንደሚሠራ፣ ንግድዎ ምን እንደሚያስፈልገው፣ ከመግዛትዎ በፊት ምን ማረጋገጥ እንዳለብዎ፣ የትኞቹ ነፃ እንደሆኑ እና የራስዎን ሲስተም እንዴት እንደሚገነቡ ይማሩ።',
         ],
         'register' => ['en' => 'Register Free', 'am' => 'ነፃ ይመዝገቡ'],
         'services' => ['en' => 'Our Services', 'am' => 'አገልግሎቶቻችን'],
         'note' => [
-            'en' => 'Takes less than 30 seconds.',
-            'am' => 'ከ30 ሰከንድ በታች ይወስዳል።',
+            'en' => 'No technical knowledge needed. Registering takes less than 30 seconds.',
+            'am' => 'የቴክኒክ እውቀት አያስፈልግም። ምዝገባው ከ30 ሰከንድ በታች ይወስዳል።',
         ],
     ],
 
@@ -80,83 +78,132 @@ return [
         ],
     ],
 
-    // 'role' is the option this card preselects in the form (see form.roles).
-    'audience' => [
-        'title' => ['en' => 'Who is this for?', 'am' => 'ይህ ለማን ነው?'],
+    // 'icon' must be one of LiveSession::ICONS.
+    'learn' => [
+        'title' => ['en' => 'What we will cover', 'am' => 'የምንሸፍናቸው ርዕሶች'],
+        'intro' => ['en' => 'Seven questions every owner should be able to answer before paying for software.', 'am' => 'ማንኛውም የንግድ ባለቤት ለሶፍትዌር ከመክፈሉ በፊት ሊመልሳቸው የሚገቡ ሰባት ጥያቄዎች።'],
+        'items' => [
+            [
+                'icon' => 'lightbulb',
+                'title' => ['en' => 'What is software, really?', 'am' => 'ሶፍትዌር በእርግጥ ምንድን ነው?'],
+                'text' => ['en' => 'Plain language, no jargon: what software does in a shop, a factory, an office or a restaurant.', 'am' => 'በቀላል ቋንቋ፦ ሶፍትዌር በሱቅ፣ በፋብሪካ፣ በቢሮ ወይም በሬስቶራንት ውስጥ ምን እንደሚሠራ።'],
+            ],
+            [
+                'icon' => 'code-2',
+                'title' => ['en' => 'How is it made?', 'am' => 'እንዴት ይሠራል?'],
+                'text' => ['en' => 'The steps from idea to launch, and why time and price can differ so much.', 'am' => 'ከሀሳብ እስከ ሥራ ማስጀመር ያሉ ደረጃዎች፣ እና ጊዜውና ዋጋው ለምን እንደሚለያይ።'],
+            ],
+            [
+                'icon' => 'compass',
+                'title' => ['en' => 'Which software do I need?', 'am' => 'የትኛው ሶፍትዌር ያስፈልገኛል?'],
+                'text' => ['en' => 'Start from your daily problem, then match it to the right kind of system.', 'am' => 'ከዕለት ተዕለት ችግርዎ ይጀምሩ፣ ከዚያ ከትክክለኛው የሲስተም ዓይነት ጋር ያዛምዱት።'],
+            ],
+            [
+                'icon' => 'badge-check',
+                'title' => ['en' => 'What should I check before I buy?', 'am' => 'ከመግዛቴ በፊት ምን ላረጋግጥ?'],
+                'text' => ['en' => 'The criteria that protect your money: ownership, support, total cost and more.', 'am' => 'ገንዘብዎን የሚጠብቁ መስፈርቶች፦ ባለቤትነት፣ ድጋፍ፣ ጠቅላላ ወጪ እና ሌሎችም።'],
+            ],
+            [
+                'icon' => 'gift',
+                'title' => ['en' => 'What can I use for free?', 'am' => 'በነፃ ምን መጠቀም እችላለሁ?'],
+                'text' => ['en' => 'Free software for your business, and what “free” does and does not include.', 'am' => 'ለንግድዎ የሚሆኑ ነፃ ሶፍትዌሮች፣ እና “ነፃ” ምን እንደሚያካትት እና እንደማያካትት።'],
+            ],
+            [
+                'icon' => 'trending-up',
+                'title' => ['en' => 'What is happening in the market?', 'am' => 'ገበያው ምን ይመስላል?'],
+                'text' => ['en' => 'What businesses are asking for, and where software creates new opportunities.', 'am' => 'ንግዶች ምን እየፈለጉ እንደሆነ፣ እና ሶፍትዌር የት አዲስ ዕድል እንደሚፈጥር።'],
+            ],
+            [
+                'icon' => 'wrench',
+                'title' => ['en' => 'How do I build my own system?', 'am' => 'የራሴን ሲስተም እንዴት ልገንባ?'],
+                'text' => ['en' => 'Which tools to use, what AI can do for you, and when to bring in a team.', 'am' => 'የትኞቹን መሣሪያዎች እንደሚጠቀሙ፣ AI ምን እንደሚሠራልዎ እና ቡድን መቼ እንደሚያስፈልግ።'],
+            ],
+        ],
+    ],
+
+    // 'interest' is the option each card preselects in the form (see form.interests).
+    'ways' => [
+        'title' => ['en' => 'Three ways to get software', 'am' => 'ሶፍትዌር የሚያገኙባቸው ሦስት መንገዶች'],
+        'intro' => ['en' => 'Which one fits your business? Pick one and we will talk about it in the session.', 'am' => 'ለንግድዎ የሚስማማው የትኛው ነው? አንዱን ይምረጡ፣ በሴሽኑ እንወያይበታለን።'],
+        'labels' => [
+            'best' => ['en' => 'Best when', 'am' => 'የሚሻለው'],
+            'cost' => ['en' => 'Cost', 'am' => 'ወጪ'],
+            'watch' => ['en' => 'Watch out for', 'am' => 'ይጠንቀቁ'],
+        ],
         'cards' => [
             [
-                'role' => 'business_owner',
-                'icon' => 'briefcase',
-                'title' => ['en' => 'Business owners and entrepreneurs', 'am' => 'የንግድ ባለቤቶች እና ሥራ ፈጣሪዎች'],
-                'text' => [
-                    'en' => 'See how AI can help you build and test your idea quickly and at a lower cost.',
-                    'am' => 'AI በመጠቀም ሀሳብዎን በፍጥነት እና በአነስተኛ ወጪ እንዴት መገንባት እና መሞከር እንደሚችሉ ይመልከቱ።',
-                ],
-                'points' => [
-                    ['en' => 'Turn an idea into a first website or system', 'am' => 'ሀሳብን ወደ መጀመሪያ ድረ-ገጽ ወይም ሲስተም መቀየር'],
-                    ['en' => 'Know what AI can do, and where you need an expert', 'am' => 'AI ምን እንደሚሠራ እና ባለሙያ የት እንደሚያስፈልግ ማወቅ'],
-                    ['en' => 'Ask the right questions before you spend money', 'am' => 'ገንዘብ ከማውጣትዎ በፊት ትክክለኛ ጥያቄዎችን መጠየቅ'],
-                ],
-                'button' => ['en' => 'Register as a business owner', 'am' => 'እንደ ንግድ ባለቤት ይመዝገቡ'],
+                'interest' => 'free',
+                'icon' => 'gift',
+                'title' => ['en' => 'Use free software', 'am' => 'ነፃ ሶፍትዌር መጠቀም'],
+                'best' => ['en' => 'You are starting small and want to get organized now.', 'am' => 'በትንሹ ሲጀምሩ እና አሁኑኑ መደራጀት ሲፈልጉ።'],
+                'cost' => ['en' => 'No license fee. You may still pay for setup, internet or hosting.', 'am' => 'የፈቃድ ክፍያ የለውም። ለማዋቀር፣ ለኢንተርኔት ወይም ለሆስቲንግ ሊከፍሉ ይችላሉ።'],
+                'watch' => ['en' => 'Limits on users or features, and little support.', 'am' => 'የተጠቃሚ ወይም የአገልግሎት ገደብ፣ እና አነስተኛ ድጋፍ።'],
+                'button' => ['en' => 'I want to start free', 'am' => 'በነፃ መጀመር እፈልጋለሁ'],
             ],
             [
-                'role' => 'student',
-                'icon' => 'graduation-cap',
-                'title' => ['en' => 'Students, job seekers and freelancers', 'am' => 'ተማሪዎች፣ ሥራ ፈላጊዎች እና ፍሪላንሰሮች'],
-                'text' => [
-                    'en' => 'Learn full-stack development the proper way, and build skills you can use for jobs, freelancing or your own product.',
-                    'am' => 'ፉል-ስታክ ሶፍትዌር ልማትን በትክክለኛው መንገድ ይማሩ። ለሥራ፣ ለፍሪላንስ ወይም ለራስዎ ምርት የሚጠቅም ክህሎት ይገንቡ።',
-                ],
-                // The learning path, shown as small steps.
-                'path' => ['Requirements', 'SRS', 'HLD / LLD', 'Frontend', 'Backend', 'DevOps'],
-                'points' => [
-                    ['en' => 'Know where to start and what to learn next', 'am' => 'ከየት እንደሚጀምሩ እና ቀጥሎ ምን እንደሚማሩ ማወቅ'],
-                    ['en' => 'See how real teams plan before they code', 'am' => 'እውነተኛ ቡድኖች ኮድ ከመጻፋቸው በፊት እንዴት እንደሚያቅዱ ማየት'],
-                ],
-                'button' => ['en' => 'Register as a student', 'am' => 'እንደ ተማሪ ይመዝገቡ'],
+                'interest' => 'choose',
+                'icon' => 'shopping-bag',
+                'title' => ['en' => 'Buy ready-made software', 'am' => 'የተዘጋጀ ሶፍትዌር መግዛት'],
+                'best' => ['en' => 'Your work is similar to other businesses: sales, stock, accounting.', 'am' => 'ሥራዎ ከሌሎች ንግዶች ጋር ሲመሳሰል፦ ሽያጭ፣ ስቶክ፣ ሂሳብ።'],
+                'cost' => ['en' => 'A monthly or yearly fee, sometimes with a setup fee.', 'am' => 'ወርሃዊ ወይም ዓመታዊ ክፍያ፣ አንዳንዴም የማዋቀሪያ ክፍያ።'],
+                'watch' => ['en' => 'Whether you can take your data with you if you leave.', 'am' => 'ሲያቆሙ መረጃዎን ይዘው መውጣት መቻልዎን።'],
+                'button' => ['en' => 'Help me choose', 'am' => 'ለመምረጥ እርዱኝ'],
             ],
+            [
+                'interest' => 'build',
+                'icon' => 'wrench',
+                'title' => ['en' => 'Build your own system', 'am' => 'የራስዎን ሲስተም መገንባት'],
+                'best' => ['en' => 'Your process is special, or the software is your business idea.', 'am' => 'የአሠራር ሂደትዎ የተለየ ሲሆን፣ ወይም ሶፍትዌሩ ራሱ የንግድ ሀሳብዎ ሲሆን።'],
+                'cost' => ['en' => 'A larger first investment, then regular maintenance.', 'am' => 'ከፍ ያለ የመጀመሪያ ወጪ፣ ከዚያ ቋሚ ጥገና።'],
+                'watch' => ['en' => 'Starting without written requirements.', 'am' => 'መስፈርቶችን በጽሑፍ ሳያዘጋጁ መጀመር።'],
+                'button' => ['en' => 'I want to build', 'am' => 'መገንባት እፈልጋለሁ'],
+            ],
+        ],
+    ],
+
+    'checklist' => [
+        'title' => ['en' => '8 checks before you buy', 'am' => 'ከመግዛትዎ በፊት 8 ማረጋገጫዎች'],
+        'intro' => ['en' => 'Thinking about a software offer right now? Tick what you already know.', 'am' => 'አሁን የቀረበልዎ ሶፍትዌር አለ? አስቀድመው የሚያውቁትን ምልክት ያድርጉ።'],
+        'items' => [
+            ['en' => 'It solves a problem my team has every day', 'am' => 'ቡድኔ በየቀኑ የሚገጥመውን ችግር ይፈታል'],
+            ['en' => 'I know the total cost: setup, monthly fee, training and support', 'am' => 'ጠቅላላ ወጪውን አውቃለሁ፦ ማዋቀር፣ ወርሃዊ ክፍያ፣ ሥልጠና እና ድጋፍ'],
+            ['en' => 'I own my data and can export it', 'am' => 'መረጃው የእኔ ነው፣ ማውጣትም እችላለሁ'],
+            ['en' => 'I tried it with my own products or customers', 'am' => 'በራሴ ምርቶች ወይም ደንበኞች ሞክሬዋለሁ'],
+            ['en' => 'It works on our phones and with our internet', 'am' => 'በስልኮቻችን እና በእኛ ኢንተርኔት ይሠራል'],
+            ['en' => 'It fits how we work here: language, birr and tax', 'am' => 'ከእኛ አሠራር ጋር ይስማማል፦ ቋንቋ፣ ብር እና ግብር'],
+            ['en' => 'I know who helps me when something breaks, and how fast', 'am' => 'ችግር ሲፈጠር ማን እና በምን ያህል ፍጥነት እንደሚረዳኝ አውቃለሁ'],
+            ['en' => 'My data is backed up and only the right people can see it', 'am' => 'መረጃዬ ምትኬ አለው፣ የሚያዩትም የተፈቀደላቸው ሰዎች ብቻ ናቸው'],
+        ],
+        'progress' => ['en' => 'checked', 'am' => 'ተረጋግጧል'],
+        'results' => [
+            'low' => ['en' => 'Do not pay yet. Bring your open questions to the session.', 'am' => 'ገና አይክፈሉ። ያልተመለሱ ጥያቄዎችዎን ይዘው ወደ ሴሽኑ ይምጡ።'],
+            'mid' => ['en' => 'Good start. Ask the seller about the points that are left.', 'am' => 'ጥሩ ጅምር ነው። ስለቀሩት ነጥቦች ሻጩን ይጠይቁ።'],
+            'high' => ['en' => 'You are ready to talk about price.', 'am' => 'ስለ ዋጋ ለመነጋገር ዝግጁ ነዎት።'],
+        ],
+    ],
+
+    'tools' => [
+        'title' => ['en' => 'Tools worth knowing', 'am' => 'ሊያውቋቸው የሚገቡ መሣሪያዎች'],
+        'free_title' => ['en' => 'Free software to start with', 'am' => 'ለመጀመር የሚሆኑ ነፃ ሶፍትዌሮች'],
+        // Check each tool's current plan before the session: free plans can change.
+        'free' => [
+            ['name' => 'Google Sheets', 'text' => ['en' => 'Stock, sales and expense lists. Free with a Google account.', 'am' => 'የስቶክ፣ የሽያጭ እና የወጪ ዝርዝር። በGoogle አካውንት ነፃ።']],
+            ['name' => 'Google Business Profile', 'text' => ['en' => 'Show your business on Google Search and Maps.', 'am' => 'ንግድዎን በGoogle ፍለጋ እና ካርታ ላይ ያሳዩ።']],
+            ['name' => 'Loyverse POS', 'text' => ['en' => 'Sales and stock on a phone. The basic app is free, add-ons are paid.', 'am' => 'ሽያጭ እና ስቶክ በስልክ። መሠረታዊው ነፃ ነው፣ ተጨማሪዎቹ ይከፈልባቸዋል።']],
+            ['name' => 'Odoo Community · ERPNext', 'text' => ['en' => 'Open-source business systems. Free to use, but hosting and setup cost money.', 'am' => 'ክፍት ምንጭ የንግድ ሲስተሞች። መጠቀም ነፃ ነው፣ ሆስቲንግ እና ማዋቀር ግን ወጪ አላቸው።']],
+        ],
+        'build_title' => ['en' => 'Tools to build your own', 'am' => 'የራስዎን ለመገንባት የሚረዱ መሣሪያዎች'],
+        'build' => [
+            ['name' => 'AI assistants', 'text' => ['en' => 'Plan, write and test a first version faster.', 'am' => 'የመጀመሪያውን ሥሪት በፍጥነት ለማቀድ፣ ለመጻፍ እና ለመሞከር።']],
+            ['name' => 'WordPress · WooCommerce', 'text' => ['en' => 'Company websites and online shops.', 'am' => 'የኩባንያ ድረ-ገጽ እና የኦንላይን ሱቅ።']],
+            ['name' => 'Laravel · React', 'text' => ['en' => 'Custom web systems, such as stock or ERP.', 'am' => 'እንደ ስቶክ ወይም ERP ያሉ ልዩ የድረ-ገጽ ሲስተሞች።']],
+            ['name' => 'Flutter', 'text' => ['en' => 'One mobile app for Android and iPhone.', 'am' => 'ለAndroid እና ለiPhone የሚሆን አንድ የሞባይል መተግበሪያ።']],
         ],
         'services_line' => [
             'en' => 'Need it built for you? Fortix builds software, ERP systems, mobile apps and AI integration for businesses.',
             'am' => 'እኛ እንድንሠራልዎት ይፈልጋሉ? ፎርቲክስ ለንግዶች ሶፍትዌር፣ ERP ሲስተም፣ የሞባይል መተግበሪያ እና የAI ውህደት ይሠራል።',
         ],
         'services_button' => ['en' => 'Talk to us', 'am' => 'ያነጋግሩን'],
-    ],
-
-    'learn' => [
-        'title' => ['en' => 'What you will learn', 'am' => 'ምን ይማራሉ?'],
-        'items' => [
-            [
-                'icon' => 'lightbulb',
-                'title' => ['en' => 'Is software still worth learning?', 'am' => 'ሶፍትዌር መማር አሁንም ያዋጣል?'],
-                'text' => ['en' => 'An honest look at what AI changes and what it does not.', 'am' => 'AI ምን እንደሚቀይር እና ምን እንደማይቀይር በግልጽ እንወያያለን።'],
-            ],
-            [
-                'icon' => 'compass',
-                'title' => ['en' => 'Where to start', 'am' => 'ከየት መጀመር እንዳለብዎ'],
-                'text' => ['en' => 'First steps for complete beginners, without wasting time.', 'am' => 'ለጀማሪዎች ጊዜ ሳያባክኑ የሚወሰዱ የመጀመሪያ እርምጃዎች።'],
-            ],
-            [
-                'icon' => 'sparkles',
-                'title' => ['en' => 'AI for websites and systems', 'am' => 'AI ለድረ-ገጽ እና ለሲስተም'],
-                'text' => ['en' => 'How to use AI tools to build websites and business systems.', 'am' => 'ድረ-ገጽ እና የንግድ ሲስተም ለመገንባት AI እንዴት እንደሚጠቀሙ።'],
-            ],
-            [
-                'icon' => 'briefcase',
-                'title' => ['en' => 'Job and business opportunities', 'am' => 'የሥራ እና የንግድ ዕድሎች'],
-                'text' => ['en' => 'Where software skills are useful: jobs, freelancing or your own product.', 'am' => 'የሶፍትዌር ክህሎት የት እንደሚጠቅም፦ ለሥራ፣ ለፍሪላንስ ወይም ለራስዎ ምርት።'],
-            ],
-            [
-                'icon' => 'map',
-                'title' => ['en' => 'Roadmap and tools', 'am' => 'የመማሪያ ካርታ እና መሣሪያዎች'],
-                'text' => ['en' => 'What to learn, in which order, and with which tools.', 'am' => 'ምን፣ በምን ቅደም ተከተል እና በየትኞቹ መሣሪያዎች እንደሚማሩ።'],
-            ],
-            [
-                'icon' => 'message-circle',
-                'title' => ['en' => 'Live Q&A', 'am' => 'የቀጥታ ጥያቄ እና መልስ'],
-                'text' => ['en' => 'Ask your own question and get an answer live.', 'am' => 'ጥያቄዎን ይጠይቁ፣ በቀጥታ መልስ ያግኙ።'],
-            ],
-        ],
     ],
 
     /*
@@ -166,7 +213,7 @@ return [
     |     'role' => ['en' => 'Senior Software Engineer', 'am' => 'ከፍተኛ የሶፍትዌር መሐንዲስ'],
     |     'company' => 'Company name',
     |     'years' => 8,                            // years of experience, or null
-    |     'photo' => 'images/teachers/name.webp',  // inside public/, square, about 320x320, or null
+    |     'photo' => null,  // easiest to upload in the admin panel
     | ],
     */
     'teachers_title' => ['en' => 'Meet your teachers', 'am' => 'አስተማሪዎችዎን ይተዋወቁ'],
@@ -175,7 +222,7 @@ return [
 
     /*
     | TODO: only gifts you can really deliver. Hidden while empty.
-    | ['en' => 'Free roadmap PDF for everyone who registers', 'am' => '...'],
+    | ['en' => 'Software buying checklist (PDF)', 'am' => '...'],
     */
     'gifts_title' => ['en' => 'For everyone who joins', 'am' => 'ለሚሳተፉ ሁሉ'],
     'gifts' => [],
@@ -192,7 +239,7 @@ return [
     'testimonials' => [],
 
     'process' => [
-        'title' => ['en' => 'How real software gets built', 'am' => 'እውነተኛ ሶፍትዌር እንዴት ይሠራል?'],
+        'title' => ['en' => 'How software gets built', 'am' => 'ሶፍትዌር እንዴት ይገነባል?'],
         'steps' => [
             [
                 'title' => ['en' => 'Discover', 'am' => 'ማጥናት'],
@@ -215,22 +262,41 @@ return [
 
     'form' => [
         'title' => ['en' => 'Register for the free session', 'am' => 'ለነፃው ሴሽን ይመዝገቡ'],
-        'intro' => ['en' => 'Just your name, phone and one tap.', 'am' => 'ስምዎን እና ስልክዎን ብቻ ያስገቡ።'],
+        'intro' => ['en' => 'Your name, your phone and one tap.', 'am' => 'ስምዎን፣ ስልክዎን እና የንግድ ዓይነትዎን ብቻ ያስገቡ።'],
         'name' => ['en' => 'Full name', 'am' => 'ሙሉ ስም'],
         'phone' => ['en' => 'Phone number', 'am' => 'ስልክ ቁጥር'],
         'phone_hint' => ['en' => 'Example: 0912345678 or +251912345678', 'am' => 'ለምሳሌ፦ 0912345678 ወይም +251912345678'],
-        'role' => ['en' => 'I am a...', 'am' => 'እኔ...'],
+        'business_type' => ['en' => 'Your business', 'am' => 'የንግድ ዓይነትዎ'],
         // The keys are saved in the database. Change the texts freely, not the keys.
+        // More types can be added in the admin panel under "Business types".
+        'business_types' => [
+            'retail' => ['en' => 'Shop / retail', 'am' => 'ሱቅ / ችርቻሮ'],
+            'trade' => ['en' => 'Import, export, wholesale', 'am' => 'አስመጪ፣ ላኪ፣ ጅምላ'],
+            'manufacturing' => ['en' => 'Manufacturing', 'am' => 'ማምረቻ'],
+            'hospitality' => ['en' => 'Restaurant, cafe, hotel', 'am' => 'ሬስቶራንት፣ ካፌ፣ ሆቴል'],
+            'services' => ['en' => 'Services / office', 'am' => 'አገልግሎት / ቢሮ'],
+            'starting' => ['en' => 'Not started yet', 'am' => 'ገና አልጀመርኩም'],
+        ],
+        'business_type_other' => ['en' => 'Other', 'am' => 'ሌላ'],
+        'interest' => ['en' => 'What do you need most? (optional)', 'am' => 'በጣም የሚፈልጉት ምንድን ነው? (አማራጭ)'],
+        'interests' => [
+            'understand' => ['en' => 'Understand software', 'am' => 'ሶፍትዌርን መረዳት'],
+            'choose' => ['en' => 'Choose what to buy', 'am' => 'የምገዛውን መምረጥ'],
+            'free' => ['en' => 'Find free software', 'am' => 'ነፃ ሶፍትዌር ማግኘት'],
+            'build' => ['en' => 'Build my own system', 'am' => 'የራሴን ሲስተም መገንባት'],
+        ],
+        // Asked in the first version of the form. Kept so old registrations stay readable.
         'roles' => [
             'student' => ['en' => 'Student', 'am' => 'ተማሪ'],
             'business_owner' => ['en' => 'Business owner', 'am' => 'የንግድ ባለቤት'],
             'employee' => ['en' => 'Employee', 'am' => 'ተቀጣሪ'],
             'freelancer' => ['en' => 'Freelancer', 'am' => 'ፍሪላንሰር'],
         ],
+        'business_name' => ['en' => 'Business name', 'am' => 'የንግድዎ ስም'],
         'optional' => ['en' => 'Add more details (optional)', 'am' => 'ተጨማሪ መረጃ ይጨምሩ (አማራጭ)'],
         'email' => ['en' => 'Email', 'am' => 'ኢሜይል'],
         'telegram' => ['en' => 'Telegram username', 'am' => 'የቴሌግራም ስም (username)'],
-        'goal' => ['en' => 'What do you want to learn?', 'am' => 'ምን መማር ይፈልጋሉ?'],
+        'goal' => ['en' => 'What problem should software solve for you?', 'am' => 'ሶፍትዌር የትኛውን ችግር እንዲፈታልዎ ይፈልጋሉ?'],
         'consent' => [
             'en' => 'Fortix may contact me about this session and send me reminders.',
             'am' => 'ፎርቲክስ ስለዚህ ሴሽን እንዲያገኘኝ እና ማስታወሻ እንዲልክልኝ እስማማለሁ።',
@@ -243,7 +309,7 @@ return [
         'name_required' => ['en' => 'Please enter your full name.', 'am' => 'እባክዎ ሙሉ ስምዎን ያስገቡ።'],
         'phone_required' => ['en' => 'Please enter your phone number.', 'am' => 'እባክዎ ስልክ ቁጥርዎን ያስገቡ።'],
         'phone_invalid' => ['en' => 'This phone number does not look right. Try 0912345678 or +251912345678.', 'am' => 'ስልክ ቁጥሩ ትክክል አይመስልም። 0912345678 ወይም +251912345678 በሚለው መልክ ይሞክሩ።'],
-        'role_required' => ['en' => 'Please choose the one that fits you.', 'am' => 'እባክዎ እርስዎን የሚገልጸውን ይምረጡ።'],
+        'business_type_required' => ['en' => 'Please choose your type of business.', 'am' => 'እባክዎ የንግድ ዓይነትዎን ይምረጡ።'],
         'email_invalid' => ['en' => 'This email does not look right. You can also leave it empty.', 'am' => 'ኢሜይሉ ትክክል አይመስልም። ባዶ መተውም ይችላሉ።'],
         'telegram_invalid' => ['en' => 'This Telegram username does not look right. You can also leave it empty.', 'am' => 'የቴሌግራም ስሙ ትክክል አይመስልም። ባዶ መተውም ይችላሉ።'],
         'goal_long' => ['en' => 'Please keep this to one short line.', 'am' => 'እባክዎ በአንድ አጭር መስመር ይጻፉ።'],
@@ -264,7 +330,7 @@ return [
         'join' => ['en' => 'Open the live link', 'am' => 'የቀጥታ ሊንኩን ይክፈቱ'],
         'join_soon' => ['en' => 'We will share the live link on our Telegram channel before the session.', 'am' => 'የቀጥታ ሊንኩን ከሴሽኑ በፊት በቴሌግራም ቻናላችን እናጋራለን።'],
         'share' => ['en' => 'Share with a friend', 'am' => 'ለጓደኛዎ ያጋሩ'],
-        'share_message' => ['en' => 'Join me at this free live session about software and AI.', 'am' => 'ስለ ሶፍትዌር እና AI በሚደረገው ነፃ የቀጥታ ሴሽን አብረን እንሳተፍ።'],
+        'share_message' => ['en' => 'Free live session for business owners: how to choose, get or build the right software. Join me!', 'am' => 'ለንግድ ባለቤቶች የተዘጋጀ ነፃ የቀጥታ ሴሽን፦ ትክክለኛውን ሶፍትዌር እንዴት መምረጥ፣ ማግኘት ወይም መገንባት እንደሚቻል። አብረን እንሳተፍ!'],
         'another' => ['en' => 'Register another person', 'am' => 'ሌላ ሰው ይመዝግቡ'],
     ],
 
@@ -274,16 +340,16 @@ return [
     ],
 
     'faq' => [
-        ['q' => ['en' => 'Is the session really free?', 'am' => 'ሴሽኑ በእርግጥ ነፃ ነው?'], 'a' => ['en' => 'Yes. Registration and the live session are both free.', 'am' => 'አዎ። ምዝገባውም ሆነ የቀጥታ ሴሽኑ ነፃ ናቸው።']],
-        ['q' => ['en' => 'Do I need to know programming?', 'am' => 'ፕሮግራሚንግ ማወቅ አለብኝ?'], 'a' => ['en' => 'No. We start from the basics and explain in simple language.', 'am' => 'አይ። ከመሠረቱ ጀምረን በቀላል ቋንቋ እናብራራለን።']],
-        ['q' => ['en' => 'How do I join?', 'am' => 'እንዴት እሳተፋለሁ?'], 'a' => ['en' => 'The session is online. After you register you will see the live link, or we will share it on our Telegram channel before we start.', 'am' => 'ሴሽኑ በኦንላይን ነው። ከተመዘገቡ በኋላ ሊንኩን ያያሉ፣ ወይም ከመጀመራችን በፊት በቴሌግራም ቻናላችን እናጋራዋለን።']],
-        ['q' => ['en' => 'Can I join from my phone?', 'am' => 'በስልኬ መሳተፍ እችላለሁ?'], 'a' => ['en' => 'Yes. A phone and an internet connection are enough.', 'am' => 'አዎ። ስልክ እና ኢንተርኔት በቂ ናቸው።']],
-        ['q' => ['en' => 'I own a business. Is this useful for me?', 'am' => 'የንግድ ባለቤት ነኝ። ይጠቅመኛል?'], 'a' => ['en' => 'Yes. We show how AI can help you test an idea quickly, and when it is better to work with a software team.', 'am' => 'አዎ። AI ሀሳብዎን በፍጥነት ለመሞከር እንዴት እንደሚረዳ እና ከሶፍትዌር ቡድን ጋር መሥራት መቼ እንደሚሻል እናሳያለን።']],
+        ['q' => ['en' => 'Is the session really free?', 'am' => 'ሴሽኑ በእርግጥ ነፃ ነው?'], 'a' => ['en' => 'Yes. Registration and the live session are both free, and you do not have to buy anything.', 'am' => 'አዎ። ምዝገባውም ሆነ የቀጥታ ሴሽኑ ነፃ ናቸው፣ ምንም የመግዛት ግዴታ የለብዎትም።']],
+        ['q' => ['en' => 'I am not a technical person. Will I understand it?', 'am' => 'የቴክኒክ ሰው አይደለሁም። ይገባኛል?'], 'a' => ['en' => 'Yes. It is made for owners and managers. We use simple language and everyday business examples.', 'am' => 'አዎ። ለባለቤቶች እና ለሥራ አስኪያጆች የተዘጋጀ ነው። ቀላል ቋንቋ እና የዕለት ተዕለት የንግድ ምሳሌዎችን እንጠቀማለን።']],
+        ['q' => ['en' => 'My business is small. Is software worth it for me?', 'am' => 'ንግዴ ትንሽ ነው። ሶፍትዌር ያዋጣኛል?'], 'a' => ['en' => 'Sometimes a free tool is enough, and sometimes you do not need software yet. We show you how to decide.', 'am' => 'አንዳንዴ ነፃ መሣሪያ በቂ ነው፣ አንዳንዴም ገና ሶፍትዌር አያስፈልግዎትም። እንዴት እንደሚወስኑ እናሳያለን።']],
+        ['q' => ['en' => 'How do I join?', 'am' => 'እንዴት እሳተፋለሁ?'], 'a' => ['en' => 'The session is online, and a phone is enough. You will see the live link after you register, or we will share it on our Telegram channel before we start.', 'am' => 'ሴሽኑ በኦንላይን ነው፣ ስልክ በቂ ነው። ከተመዘገቡ በኋላ ሊንኩን ያያሉ፣ ወይም ከመጀመራችን በፊት በቴሌግራም ቻናላችን እናጋራዋለን።']],
+        ['q' => ['en' => 'Can Fortix build the software for me?', 'am' => 'ፎርቲክስ ሶፍትዌሩን ሊሠራልኝ ይችላል?'], 'a' => ['en' => 'Yes, that is our work. The session itself helps you decide what you need first, whoever you choose to work with.', 'am' => 'አዎ፣ ሥራችን ነው። ሴሽኑ ግን ከማንም ጋር ቢሠሩ መጀመሪያ ምን እንደሚያስፈልግዎ እንዲወስኑ ይረዳዎታል።']],
     ],
 
     'seo' => [
-        'title' => 'ነፃ የቀጥታ ሴሽን · Free Live Session on Software and AI | Fortix',
-        'description' => 'ሀሳብዎን ወደ ሶፍትዌር ይቀይሩ። ነፃ የቀጥታ ሴሽን ለተማሪዎች እና ለንግድ ባለቤቶች። Free online session for students and business owners in Ethiopia: where to start, how to use AI, and live Q&A.',
+        'title' => 'Free Live Session for Business Owners: Choose the Right Software | Fortix',
+        'description' => 'What software is, what to check before you buy, which tools are free and how to build your own system. A free online session for business owners in Ethiopia. ነፃ የቀጥታ ሴሽን ለንግድ ባለቤቶች።',
         // 1200x630. Replace the file when the headline changes.
         'image' => 'images/og-live-session.jpg',
     ],

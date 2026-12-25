@@ -2,6 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Filament\Pages\ManageLiveSession;
+use App\Filament\Resources\LiveSessionRegistrations\Pages\ListLiveSessionRegistrations;
+use App\Filament\Widgets\LiveSessionStats;
 use App\Mail\LiveSessionConfirmationMail;
 use App\Models\LiveSessionRegistration;
 use App\Models\SiteSetting;
@@ -12,6 +15,7 @@ use Carbon\Carbon;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
+use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -43,7 +47,7 @@ class LiveSessionRegistrationTest extends TestCase
         return $this->post(route('live-session.register'), [
             'full_name' => 'Sara Bekele',
             'phone' => '0911223344',
-            'role' => 'student',
+            'business_type' => 'retail',
             'consent' => '1',
             ...$data,
         ]);
@@ -99,6 +103,8 @@ class LiveSessionRegistrationTest extends TestCase
         Mail::fake();
 
         $this->register([
+            'business_name' => 'Sara Shop',
+            'interest' => 'free',
             'email' => 'sara@example.com',
             'telegram' => 'https://t.me/sara_b',
             'learning_goal' => 'ድረ-ገጽ መገንባት',
@@ -108,7 +114,10 @@ class LiveSessionRegistrationTest extends TestCase
         $this->assertDatabaseHas('live_session_registrations', [
             'session_key' => 'test-session',
             'phone' => '+251911223344',
-            'role' => 'student',
+            'business_type' => 'retail',
+            'business_name' => 'Sara Shop',
+            'interest' => 'free',
+            'status' => 'new',
             'telegram' => 'sara_b',
             'learning_goal' => 'ድረ-ገጽ መገንባት',
             'locale' => 'am',
@@ -171,14 +180,14 @@ class LiveSessionRegistrationTest extends TestCase
         $this->register([
             'full_name' => '',
             'phone' => '12345',
-            'role' => 'king',
+            'business_type' => 'king',
             'email' => 'nope',
             'telegram' => 'a b',
             'consent' => null,
         ])->assertRedirect(route('home').'#register')->assertSessionHasErrors([
             'full_name' => 'name_required',
             'phone' => 'phone_invalid',
-            'role' => 'role_required',
+            'business_type' => 'business_type_required',
             'email' => 'email_invalid',
             'telegram' => 'telegram_invalid',
             'consent' => 'consent_required',
@@ -284,5 +293,78 @@ class LiveSessionRegistrationTest extends TestCase
             ->assertDontSee('911 000 000')
             ->assertDontSee('XXX XXX')
             ->assertSee('https://t.me/skillxplus');
+    }
+
+    public function test_english_is_the_default_language(): void
+    {
+        $this->get('/')
+            ->assertSee('data-ui-lang="en"', false)
+            ->assertSee('<title>Free Live Session for Business Owners', false);
+    }
+
+    public function test_types_added_in_admin_can_be_chosen(): void
+    {
+        SiteSettings::set('training_extra_business_types', "Pharmacy\nConstruction");
+
+        $this->get('/')->assertSee('value="Pharmacy"', false);
+        $this->register(['business_type' => 'Pharmacy'])->assertSessionHasNoErrors();
+        $this->assertSame('Pharmacy', LiveSessionRegistration::query()->first()->businessTypeLabel());
+    }
+
+    public function test_first_version_registrations_stay_readable(): void
+    {
+        LiveSessionRegistration::query()->create(['session_key' => 'test-session', 'full_name' => 'Old Visitor', 'phone' => '+251911000001', 'role' => 'freelancer']);
+
+        $this->actingAs(User::factory()->create())
+            ->get('/admin/live-session-registrations')
+            ->assertOk()
+            ->assertSee('Freelancer');
+    }
+
+    public function test_admin_edits_the_session_and_the_website_changes(): void
+    {
+        $this->actingAs(User::factory()->create());
+        $this->get('/admin/manage-live-session')->assertOk()->assertSee('Session settings');
+
+        Livewire::test(ManageLiveSession::class)
+            ->assertSee('8:00 ከሰዓት')
+            ->fillForm([
+                'starts_at' => '2027-02-06 20:00:00',
+                'hero.headline.en' => 'A new headline',
+                'hero.headline.am' => null,
+                'gifts' => [['text' => ['en' => 'Free checklist', 'am' => null]]],
+            ])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $saved = json_decode(SiteSetting::query()->where('key', 'live_session_overrides')->value('value'), true);
+        $this->assertEqualsCanonicalizing(['starts_at', 'hero.headline', 'gifts'], array_keys($saved));
+
+        $this->get('/')
+            ->assertSee('A new headline')
+            ->assertSee('Free checklist')
+            ->assertSee('2:00 ምሽት (8:00 PM)')
+            ->assertSee('What should I check before I buy?');
+
+        Livewire::test(ManageLiveSession::class)->callAction('restore');
+        $this->get('/')->assertDontSee('A new headline')->assertSee('Choose the right software');
+    }
+
+    public function test_admin_follows_up_a_registration(): void
+    {
+        $this->register();
+        $this->actingAs(User::factory()->create());
+        $record = LiveSessionRegistration::query()->first();
+
+        Livewire::test(ListLiveSessionRegistrations::class)
+            ->assertCanSeeTableRecords([$record])
+            ->callTableAction('edit', $record, ['status' => 'interested', 'notes' => 'Wants stock software'])
+            ->assertHasNoTableActionErrors()
+            ->set('activeTab', 'new')
+            ->assertCanNotSeeTableRecords([$record]);
+
+        $this->assertSame(['interested', 'Wants stock software'], [$record->refresh()->status, $record->notes]);
+
+        Livewire::test(LiveSessionStats::class)->assertSee('Shop / retail');
     }
 }

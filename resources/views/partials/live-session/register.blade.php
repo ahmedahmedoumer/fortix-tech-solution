@@ -6,8 +6,9 @@
     $f = $s['form'];
     $registered = session('live_session_registered');
     $showSuccess = ($registered['id'] ?? null) === LiveSession::id() && ! $errors->any() && ! request()->boolean('another');
-    $selectedRole = old('role', request('audience'));
-    $openOptional = $errors->hasAny(['email', 'telegram', 'learning_goal']) || old('email') || old('telegram') || old('learning_goal');
+    $selectedType = old('business_type');
+    $selectedInterest = old('interest', request('interest'));
+    $openOptional = $errors->hasAny(['business_name', 'email', 'telegram', 'learning_goal']) || old('business_name') || old('email') || old('telegram') || old('learning_goal');
     $dateLabel = LiveSession::dateLabel();
     $timeLabel = LiveSession::timeLabel();
 @endphp
@@ -47,7 +48,7 @@
                         @endif
                         {{-- Opens the phone's share menu when there is one, otherwise Telegram sharing. --}}
                         <a
-                            href="https://t.me/share/url?url={{ rawurlencode(LiveSession::shareUrl()) }}&text={{ rawurlencode($s['success']['share_message']['am']."\n".$s['success']['share_message']['en']) }}"
+                            href="https://t.me/share/url?url={{ rawurlencode(LiveSession::shareUrl()) }}&text={{ rawurlencode($s['success']['share_message']['en']."\n".$s['success']['share_message']['am']) }}"
                             target="_blank" rel="noopener" class="btn-secondary w-full"
                             data-share-url="{{ LiveSession::shareUrl() }}"
                             data-share-en="{{ $s['success']['share_message']['en'] }}"
@@ -85,22 +86,39 @@
                         @include('partials.live-session.error', ['field' => 'phone'])
                     </div>
 
-                    <fieldset aria-describedby="error-role">
-                        <legend class="field-label"><x-t :text="$f['role']" /></legend>
+                    <fieldset aria-describedby="error-business_type">
+                        <legend class="field-label"><x-t :text="$f['business_type']" /></legend>
                         <div class="grid grid-cols-2 gap-2">
-                            @foreach ($f['roles'] as $key => $label)
+                            @foreach (LiveSession::businessTypes() as $key => $label)
                                 <label class="role-option">
-                                    <input type="radio" name="role" value="{{ $key }}" required class="h-5 w-5 shrink-0 accent-fortix-emerald" @checked($selectedRole === $key)>
+                                    <input type="radio" name="business_type" value="{{ $key }}" required class="h-5 w-5 shrink-0 accent-fortix-emerald" @checked($selectedType === (string) $key)>
                                     <span class="min-w-0"><x-t :text="$label" /></span>
                                 </label>
                             @endforeach
                         </div>
-                        @include('partials.live-session.error', ['field' => 'role'])
+                        @include('partials.live-session.error', ['field' => 'business_type'])
+                    </fieldset>
+
+                    <fieldset>
+                        <legend class="field-label"><x-t :text="$f['interest']" /></legend>
+                        <div class="grid grid-cols-2 gap-2">
+                            @foreach ($f['interests'] as $key => $label)
+                                <label class="role-option">
+                                    <input type="radio" name="interest" value="{{ $key }}" class="h-5 w-5 shrink-0 accent-fortix-emerald" @checked($selectedInterest === (string) $key)>
+                                    <span class="min-w-0"><x-t :text="$label" /></span>
+                                </label>
+                            @endforeach
+                        </div>
                     </fieldset>
 
                     <details class="rounded-xl border border-white/10 px-4" @if ($openOptional) open @endif>
                         <summary class="flex min-h-12 cursor-pointer items-center font-semibold text-fortix-emerald"><x-t :text="$f['optional']" /></summary>
                         <div class="space-y-5 pb-5 pt-2">
+                            <div>
+                                <label for="ls-business" class="field-label"><x-t :text="$f['business_name']" /></label>
+                                <input id="ls-business" name="business_name" value="{{ old('business_name') }}" maxlength="120" autocomplete="organization" class="form-input" aria-describedby="error-business_name" @error('business_name') aria-invalid="true" @enderror>
+                                @include('partials.live-session.error', ['field' => 'business_name'])
+                            </div>
                             <div>
                                 <label for="ls-email" class="field-label"><x-t :text="$f['email']" /></label>
                                 <input id="ls-email" type="email" name="email" value="{{ old('email') }}" maxlength="160" autocomplete="email" class="form-input" aria-describedby="error-email" @error('email') aria-invalid="true" @enderror>

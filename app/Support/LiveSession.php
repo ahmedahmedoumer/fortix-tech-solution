@@ -10,6 +10,12 @@ use Carbon\CarbonInterface;
  */
 class LiveSession
 {
+    /** Icons bundled in resources/js/app.js that session cards can use. */
+    public const ICONS = [
+        'lightbulb', 'code-2', 'compass', 'badge-check', 'gift', 'trending-up', 'wrench',
+        'shopping-bag', 'sparkles', 'briefcase', 'map', 'message-circle', 'store', 'smartphone', 'boxes', 'shield',
+    ];
+
     private const TIMEZONE = 'Africa/Addis_Ababa';
 
     private const MONTHS_AM = [
@@ -31,8 +37,11 @@ class LiveSession
 
     public static function startsAt(): ?CarbonImmutable
     {
-        $value = config('live_session.starts_at');
+        return self::parseStart(config('live_session.starts_at'));
+    }
 
+    public static function parseStart(mixed $value): ?CarbonImmutable
+    {
         return filled($value) ? CarbonImmutable::parse((string) $value, self::TIMEZONE) : null;
     }
 
@@ -57,11 +66,37 @@ class LiveSession
     }
 
     /**
+     * Types from the config, then any added under "Business types" in the admin panel, then "Other".
+     *
+     * @return array<string, array{en: string, am: string}>
+     */
+    public static function businessTypes(): array
+    {
+        $types = config('live_session.form.business_types');
+
+        foreach (TrainingCatalog::extraBusinessTypes() as $name) {
+            if (($name = trim($name)) !== '') {
+                $types[$name] = ['en' => $name, 'am' => $name];
+            }
+        }
+
+        return [...$types, 'other' => config('live_session.form.business_type_other')];
+    }
+
+    /**
+     * Pictures uploaded in the admin panel are on the storage disk, others in public/.
+     */
+    public static function imageUrl(string $path): string
+    {
+        return asset(is_file(public_path($path)) ? $path : 'storage/'.$path);
+    }
+
+    /**
      * @return array{en: string, am: string}|null
      */
-    public static function dateLabel(): ?array
+    public static function dateLabel(?CarbonImmutable $start = null): ?array
     {
-        $start = self::startsAt();
+        $start ??= self::startsAt();
 
         if (! $start) {
             return null;
@@ -80,9 +115,9 @@ class LiveSession
      *
      * @return array{en: string, am: string}|null
      */
-    public static function timeLabel(): ?array
+    public static function timeLabel(?CarbonImmutable $start = null): ?array
     {
-        $start = self::startsAt();
+        $start ??= self::startsAt();
 
         if (! $start) {
             return null;
@@ -177,7 +212,7 @@ class LiveSession
         return [
             'id' => self::id(),
             'title_en' => config('live_session.name.en'),
-            'title_am' => config('live_session.name.am'),
+            'title_am' => config('live_session.name.am') ?: config('live_session.name.en'),
             'starts_at' => self::startsAt(),
             'duration' => self::durationMinutes().' min',
             'duration_minutes' => self::durationMinutes(),

@@ -484,6 +484,120 @@ html.js-motion .reveal-scale.is-visible {
 
 
 /* Live session */
+.session-hero {
+    background:
+        radial-gradient(60rem 32rem at -5% -10%, rgb(45 212 160 / 0.2), transparent 65%),
+        radial-gradient(48rem 30rem at 105% 90%, rgb(230 179 37 / 0.16), transparent 65%);
+}
+
+.session-hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 30% 20%, #000, transparent 70%);
+}
+
+.session-headline > span {
+    display: block;
+}
+
+html[data-ui-lang="en"] .session-headline > [data-lang="am"],
+html[data-ui-lang="am"] .session-headline > [data-lang="en"] {
+    display: none;
+}
+
+.brand-gradient {
+    padding-bottom: 0.12em;
+    background: linear-gradient(95deg, #2dd4a0, #e6b325 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.session-ticket {
+    border: 1px solid transparent;
+    border-radius: 1.5rem;
+    background:
+        linear-gradient(#0a1018, #0a1018) padding-box,
+        linear-gradient(135deg, #2dd4a0, rgb(255 255 255 / 0.12) 40%, #e6b325) border-box;
+    box-shadow: 0 30px 80px -30px rgb(45 212 160 / 0.45);
+}
+
+html.js-motion .session-bars rect {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: bar-grow 900ms var(--ease-fortix) both;
+}
+
+html.js-motion .session-bars rect:nth-child(2) { animation-delay: 90ms; }
+html.js-motion .session-bars rect:nth-child(3) { animation-delay: 180ms; }
+html.js-motion .session-bars rect:nth-child(4) { animation-delay: 270ms; }
+html.js-motion .session-bars rect:nth-child(5) { animation-delay: 360ms; }
+
+html.js-motion .session-line {
+    stroke-dasharray: 1;
+    animation: line-draw 1200ms var(--ease-fortix) 400ms both;
+}
+
+@keyframes bar-grow {
+    from { transform: scaleY(0); }
+}
+
+@keyframes line-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+.agenda {
+    @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-12;
+}
+
+.agenda-card {
+    @apply relative flex gap-4 overflow-hidden rounded-2xl border border-white/10 bg-[#0a1018] p-5 sm:flex-col sm:p-6 lg:col-span-4;
+}
+
+/* Seven topics: four on the first row, three on the second. */
+.agenda-card:nth-child(-n+4):nth-last-child(n+4) {
+    @apply lg:col-span-3;
+}
+
+.agenda-card:last-child:nth-child(odd) {
+    @apply sm:col-span-2 lg:col-span-4;
+}
+
+.agenda-number {
+    @apply absolute right-4 top-2 hidden font-display sm:block text-5xl font-bold text-white/[0.07];
+}
+
+.checklist-panel {
+    border-radius: 1.5rem;
+    border: 1px solid rgb(45 212 160 / 0.3);
+    background: linear-gradient(135deg, #0d2b21, #0a1018 60%);
+}
+
+.checklist-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #2dd4a0, #e6b325);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 280ms var(--ease-fortix);
+}
+
+.check-row {
+    @apply flex min-h-13 cursor-pointer items-center gap-4 rounded-xl border border-white/10 bg-black/20 px-4 py-3 leading-snug text-white transition-colors;
+}
+
+.check-row:hover {
+    @apply border-white/25;
+}
+
+.check-row:has(:checked) {
+    @apply border-fortix-emerald/50 bg-fortix-emerald/10;
+}
+
 .section-compact {
     @apply relative py-12 lg:py-16;
 }
@@ -493,7 +607,8 @@ html.js-motion .reveal-scale.is-visible {
 }
 
 .session-headline {
-    font-size: clamp(2.25rem, 7vw, 4.25rem);
+    font-size: clamp(2rem, 4.6vw, 3.6rem);
+    text-wrap: balance;
     line-height: 1.1;
     letter-spacing: -0.02em;
 }
@@ -527,6 +642,15 @@ html.js-motion .reveal-scale.is-visible {
 
 .role-option {
     @apply flex min-h-13 cursor-pointer items-center gap-3 rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 leading-snug text-white;
+}
+
+@media (max-width: 480px) {
+    .role-option {
+        gap: 0.5rem;
+        padding-inline: 0.625rem;
+        font-size: 0.9375rem;
+        overflow-wrap: anywhere;
+    }
 }
 
 .role-option:has(:checked) {
