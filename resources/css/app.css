@@ -551,6 +551,163 @@ html.js-motion .session-line {
     to { stroke-dashoffset: 0; }
 }
 
+[data-ticket-tilt] {
+    transition: transform 200ms ease-out;
+}
+
+.flip-clock {
+    @apply grid grid-cols-4 gap-2 sm:gap-3;
+}
+
+.flip-digits {
+    @apply flex justify-center gap-1;
+}
+
+.flip-digit {
+    @apply relative flex-1 overflow-hidden rounded-lg border border-white/10 py-2.5 font-display text-3xl font-bold tabular-nums text-white sm:text-4xl;
+    max-width: 2.75rem;
+    background: linear-gradient(#16202c 49%, #05080d 49%, #05080d 51%, #101822 51%);
+}
+
+.flip-clock > :last-child .flip-digit {
+    @apply text-fortix-gold;
+}
+
+.live-pill {
+    @apply flex items-center gap-3 rounded-xl bg-fortix-emerald px-4 py-3 text-xl font-bold text-[#030508];
+}
+
+.live-pill[hidden] {
+    display: none;
+}
+
+.live-dot {
+    @apply h-3 w-3 rounded-full bg-red-600;
+}
+
+html.js-motion .live-dot {
+    animation: live-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes live-dot {
+    50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.evening {
+    @apply rounded-xl border border-white/10 bg-white/5 px-3 py-2.5;
+}
+
+.evening.is-next {
+    @apply border-fortix-emerald/60 bg-fortix-emerald/10;
+}
+
+.evening.is-done {
+    @apply line-through opacity-60;
+}
+
+.try-card {
+    @apply flex flex-col rounded-3xl border p-5 sm:p-8;
+}
+
+.try-card-emerald {
+    border-color: rgb(45 212 160 / 0.35);
+    background: linear-gradient(150deg, #0e3528, #0a1018 65%);
+}
+
+.try-card-gold {
+    border-color: rgb(230 179 37 / 0.35);
+    background: linear-gradient(150deg, #33290d, #0a1018 65%);
+}
+
+.finder-step {
+    @apply h-1.5 flex-1 rounded-full bg-white/15 transition-colors duration-300;
+}
+
+.finder-step.is-done {
+    @apply bg-fortix-emerald;
+}
+
+.finder-answer {
+    @apply flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 rounded-xl border border-white/15 bg-black/25 px-4 py-3 text-left font-semibold leading-snug text-white transition-colors;
+}
+
+.finder-answer:hover {
+    @apply border-fortix-emerald bg-fortix-emerald/15;
+}
+
+[data-finder] legend:focus,
+.finder-result:focus {
+    outline: none;
+}
+
+.calc-range {
+    @apply mt-1 block h-11 w-full cursor-pointer appearance-none bg-transparent;
+    --track: linear-gradient(90deg, #e6b325 var(--fill, 0%), rgb(255 255 255 / 0.18) var(--fill, 0%));
+}
+
+.calc-range::-webkit-slider-runnable-track {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--track);
+}
+
+.calc-range::-moz-range-track {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--track);
+}
+
+.calc-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-top: -0.625rem;
+    border-radius: 999px;
+    border: 4px solid #e6b325;
+    background: #fff;
+}
+
+.calc-range::-moz-range-thumb {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 999px;
+    border: 4px solid #e6b325;
+    background: #fff;
+}
+
+.my-ticket {
+    @apply relative flex overflow-hidden rounded-2xl;
+    background: linear-gradient(110deg, #0f4030, #14231f 55%, #4a390c);
+    mask: radial-gradient(circle 0.7rem at calc(100% - 3.5rem) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+        radial-gradient(circle 0.7rem at calc(100% - 3.5rem) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+
+.my-ticket-stub {
+    @apply flex w-14 shrink-0 items-center justify-center border-l-2 border-dashed border-white/30 text-sm font-bold text-fortix-gold;
+}
+
+.my-ticket-stub > span {
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+}
+
+.confetti {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.confetti i {
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    width: 0.6rem;
+    height: 1rem;
+    border-radius: 2px;
+}
+
 .agenda {
     @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-12;
 }

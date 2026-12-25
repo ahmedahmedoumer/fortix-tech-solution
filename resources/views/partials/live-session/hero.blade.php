@@ -44,7 +44,8 @@
         </div>
 
         <div class="lg:col-span-5">
-            <div class="session-ticket p-5 sm:p-7">
+            <div class="session-ticket p-5 sm:p-7" data-ticket-tilt>
+                @unless ($startsAt)
                 {{-- A small drawing of a business dashboard, for looks only. --}}
                 <svg class="session-art mb-5 hidden w-full sm:block" viewBox="0 0 400 120" fill="none" aria-hidden="true">
                     <rect x="0.5" y="0.5" width="399" height="119" rx="14" fill="#060b11" stroke="rgba(255,255,255,.1)" />
@@ -54,24 +55,38 @@
                     <path class="session-line" d="M250 92 C275 90 280 66 303 70 S335 58 346 48 S368 40 382 30" stroke="#e6b325" stroke-width="3.5" stroke-linecap="round" pathLength="1" />
                     <circle cx="382" cy="30" r="5" fill="#e6b325" />
                 </svg>
+                @endunless
                 <h2 class="text-xl font-bold leading-snug text-white"><x-t :text="$s['name']" /></h2>
 
                 @if ($hasEnded)
                     <p class="mt-4 text-white/85"><x-t :text="$s['labels']['ended']" /></p>
                     <a href="{{ \App\Support\Contact::telegramUrl() }}" target="_blank" rel="noopener" class="btn-primary mt-5 w-full"><x-t :text="$s['success']['telegram']" /></a>
                 @elseif ($startsAt)
-                    <div class="mt-5" data-session-countdown="{{ $startsAt->toIso8601String() }}" role="timer">
-                        <p class="text-sm font-semibold text-fortix-muted" data-countdown-running><x-t :text="$s['labels']['starts_in']" /></p>
-                        <div class="mt-2 grid grid-cols-4 gap-2 text-center" data-countdown-running>
+                    <div class="mt-5" data-session-countdown="{{ json_encode(LiveSession::schedule()) }}" role="timer">
+                        <p class="text-sm font-semibold text-fortix-muted" data-countdown-first><x-t :text="$s['labels']['starts_in']" /></p>
+                        <p class="text-sm font-semibold text-fortix-gold" data-countdown-next hidden><x-t :text="$s['labels']['next_in']" /></p>
+                        <div class="flip-clock mt-2" data-countdown-running>
                             @foreach (['days', 'hours', 'minutes', 'seconds'] as $unit)
-                                <div class="rounded-xl border border-white/10 bg-white/5 px-1 py-3">
-                                    <span class="block font-display text-2xl font-bold tabular-nums text-fortix-emerald sm:text-3xl" data-unit="{{ $unit }}">--</span>
-                                    <x-t :text="$s['labels'][$unit]" class="text-xs text-fortix-muted" />
+                                <div class="text-center">
+                                    <span class="flip-digits" data-unit="{{ $unit }}"><span class="flip-digit">0</span><span class="flip-digit">0</span></span>
+                                    <x-t :text="$s['labels'][$unit]" class="mt-1.5 block text-xs text-fortix-muted" />
                                 </div>
                             @endforeach
                         </div>
-                        <p class="text-xl font-bold text-fortix-emerald" data-countdown-live hidden><x-t :text="$s['labels']['live_now']" /></p>
+                        <p class="live-pill" data-countdown-live hidden><span class="live-dot" aria-hidden="true"></span><x-t :text="$s['labels']['live_now']" /></p>
+                        <p class="mt-2 text-white/85" data-countdown-over hidden><x-t :text="$s['labels']['ended']" /></p>
                     </div>
+                    @if (LiveSession::days() > 1)
+                        <ol class="mt-4 grid grid-cols-2 gap-2">
+                            @foreach (range(0, LiveSession::days() - 1) as $day)
+                                @php $label = LiveSession::dateLabel($startsAt->addDays($day), 1); @endphp
+                                <li class="evening" data-evening="{{ $day }}">
+                                    <span class="text-xs font-semibold text-fortix-gold"><x-t :text="['en' => $s['labels']['evening']['en'].' '.($day + 1), 'am' => $s['labels']['evening']['am'].' '.($day + 1)]" /></span>
+                                    <span class="block text-sm font-semibold leading-snug text-white"><x-t :text="['en' => $startsAt->addDays($day)->format('D, M j'), 'am' => \Illuminate\Support\Str::beforeLast($label['am'], '፣')]" /></span>
+                                </li>
+                            @endforeach
+                        </ol>
+                    @endif
                 @else
                     <p class="mt-4 rounded-xl border border-fortix-emerald/30 bg-fortix-emerald/10 px-4 py-3 text-white"><x-t :text="$s['labels']['date_soon']" /></p>
                 @endif

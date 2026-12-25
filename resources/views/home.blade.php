@@ -7,7 +7,7 @@
 
 @if (LiveSession::registrationOpen())
     @section('title', config('live_session.seo.title'))
-    @section('description', config('live_session.seo.description'))
+    @section('description', trim((LiveSession::startsAt() ? LiveSession::dateLabel()['en'].', '.LiveSession::timeLabel()['en'].'. ' : '').config('live_session.seo.description')))
     @section('og_image', asset(config('live_session.seo.image')))
     @section('twitter_card', 'summary_large_image')
 @else
@@ -62,6 +62,7 @@
 
 @if (LiveSession::enabled())
     @include('partials.live-session.hero')
+    @includeWhen(config('live_session.try.enabled'), 'partials.live-session.try')
     @include('partials.live-session.intro')
 @else
     @include('partials.hero-company')

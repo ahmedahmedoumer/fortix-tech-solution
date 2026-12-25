@@ -15,8 +15,9 @@ class LiveSessionSettings
 
     /** The parts of config/live_session.php that can be changed in the admin panel. */
     public const EDITABLE = [
-        'enabled', 'id', 'name', 'starts_at', 'duration_minutes', 'platform', 'join_url',
+        'enabled', 'id', 'name', 'starts_at', 'duration_minutes', 'days', 'platform', 'join_url',
         'hero.eyebrow', 'hero.headline', 'hero.headline_accent', 'hero.sub', 'hero.note',
+        'try.enabled', 'try.title', 'try.intro',
         'learn.title', 'learn.intro', 'learn.items',
         'ways.title', 'ways.intro', 'ways.cards',
         'checklist.title', 'checklist.intro', 'checklist.items',

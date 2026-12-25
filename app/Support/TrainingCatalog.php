@@ -107,6 +107,7 @@ class TrainingCatalog
             .'&text='.rawurlencode($session['title_en'])
             .'&dates='.$dates
             .'&details='.rawurlencode($details)
+            .(($session['days'] ?? 1) > 1 ? '&recur='.rawurlencode('RRULE:FREQ=DAILY;COUNT='.$session['days']) : '')
             .'&ctz=Africa%2FAddis_Ababa';
     }
 
@@ -132,6 +133,7 @@ class TrainingCatalog
             'DTSTAMP:'.$stamp,
             'DTSTART:'.$start->copy()->utc()->format('Ymd\THis\Z'),
             'DTEND:'.$end->format('Ymd\THis\Z'),
+            ...(($session['days'] ?? 1) > 1 ? ['RRULE:FREQ=DAILY;COUNT='.$session['days']] : []),
             'SUMMARY:'.$summary,
             'DESCRIPTION:'.$description,
             'END:VEVENT',

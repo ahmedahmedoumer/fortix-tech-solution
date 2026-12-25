@@ -21,22 +21,16 @@
                     <a href="{{ Contact::telegramUrl() }}" target="_blank" rel="noopener" class="btn-primary mt-5"><x-t :text="$s['success']['telegram']" /></a>
                 </div>
             @elseif ($showSuccess)
-                <div class="card border-fortix-emerald/40 p-6 text-center sm:p-8" role="status">
+                <div class="card border-fortix-emerald/40 p-6 text-center sm:p-8" role="status" @unless ($registered['already']) data-celebrate @endunless>
                     <div class="success-check" aria-hidden="true"><i data-lucide="check" class="h-6 w-6"></i></div>
                     <h2 class="text-2xl font-bold text-white sm:text-3xl"><x-t :text="$s['success']['title']" /></h2>
                     <p class="mt-3 text-white/85"><x-t :text="$s['success'][$registered['already'] ? 'already' : 'text']" /></p>
 
-                    <div class="mt-5 rounded-xl bg-white/5 px-4 py-3">
-                        @if ($dateLabel)
-                            <p class="font-semibold text-white"><x-t :text="$dateLabel" /></p>
-                            <p class="text-fortix-gold"><x-t :text="$timeLabel" /></p>
-                        @else
-                            <p class="text-white"><x-t :text="$s['labels']['date_soon']" /></p>
-                        @endif
-                    </div>
+                    <div class="mt-6 text-left">@include('partials.live-session.ticket', ['name' => $registered['name'] ?? ''])</div>
 
                     <div class="mt-6 grid gap-3">
-                        <a href="{{ Contact::telegramUrl() }}" target="_blank" rel="noopener" class="btn-primary w-full"><i data-lucide="send" class="h-5 w-5"></i><x-t :text="$s['success']['telegram']" /></a>
+                        <button type="button" class="btn-primary w-full" data-ticket-picture><i data-lucide="gift" class="h-5 w-5"></i><x-t :text="$s['ticket']['save']" /></button>
+                        <a href="{{ Contact::telegramUrl() }}" target="_blank" rel="noopener" class="btn-secondary w-full"><i data-lucide="send" class="h-5 w-5"></i><x-t :text="$s['success']['telegram']" /></a>
                         @if (LiveSession::joinUrl())
                             <a href="{{ LiveSession::joinUrl() }}" target="_blank" rel="noopener" class="btn-secondary w-full"><i data-lucide="monitor-smartphone" class="h-5 w-5"></i><x-t :text="$s['success']['join']" /></a>
                         @endif
@@ -63,6 +57,11 @@
             @else
                 <h2 class="heading-session"><x-t :text="$f['title']" /></h2>
                 <p class="mt-3 text-white/85"><x-t :text="$f['intro']" /></p>
+
+                <div class="mt-6">
+                    @include('partials.live-session.ticket', ['name' => old('full_name', '')])
+                    <p class="mt-2 text-sm text-fortix-muted"><x-t :text="$s['ticket']['hint']" /></p>
+                </div>
 
                 <form method="post" action="{{ route('live-session.register') }}" id="live-session-form" class="card mt-6 space-y-5 p-5 sm:p-7" data-no-toast>
                     @csrf

@@ -32,6 +32,7 @@ class LiveSessionRegistrationTest extends TestCase
             'live_session.enabled' => true,
             'live_session.id' => 'test-session',
             'live_session.starts_at' => '2027-01-10 14:00',
+            'live_session.days' => 1,
             'live_session.join_url' => 'https://meet.example.com/abc',
         ]);
     }
@@ -57,8 +58,8 @@ class LiveSessionRegistrationTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('2:00 PM (8:00 Ethiopian time)')
-            ->assertSee('8:00 ከሰዓት (2:00 PM)')
+            ->assertSee('2:00 PM - 4:00 PM (8:00 - 10:00 Ethiopian time)')
+            ->assertSee('8:00 - 10:00 ከሰዓት (2:00 PM - 4:00 PM)')
             ->assertSee('እሑድ፣ ጥር 2፣ 2019 ዓ.ም')
             ->assertSee('2027-01-10T14:00:00+03:00')
             ->assertSee('id="live-session-form"', false)
@@ -125,7 +126,7 @@ class LiveSessionRegistrationTest extends TestCase
         $this->assertNotNull(LiveSessionRegistration::query()->first()->consented_at);
 
         Mail::assertSent(LiveSessionConfirmationMail::class, function (LiveSessionConfirmationMail $mail) {
-            $mail->assertSeeInHtml('8:00 ከሰዓት');
+            $mail->assertSeeInHtml('8:00 - 10:00 ከሰዓት');
 
             return $mail->hasTo('sara@example.com');
         });
@@ -240,6 +241,46 @@ class LiveSessionRegistrationTest extends TestCase
             ->assertSee('DTEND:20270110T130000Z', false);
     }
 
+    public function test_two_evenings_from_the_config_file(): void
+    {
+        $file = require config_path('live_session.php');
+        config(['live_session.starts_at' => $file['starts_at'], 'live_session.days' => $file['days']]);
+        Carbon::setTestNow('2026-12-26 10:00:00');
+
+        $this->get('/')
+            ->assertSee('Friday &amp; Saturday, January 1 &amp; 2, 2027', false)
+            ->assertSee('8:00 PM - 10:00 PM (2:00 - 4:00 Ethiopian time)')
+            ->assertSee('ዓርብ እና ቅዳሜ፣ ታኅሣሥ 23 እና 24፣ 2019 ዓ.ም');
+        $this->get(route('live-session.ics'))
+            ->assertSee('DTSTART:20270101T170000Z', false)
+            ->assertSee('RRULE:FREQ=DAILY;COUNT=2', false);
+        $this->assertStringContainsString('recur=RRULE%3AFREQ%3DDAILY%3BCOUNT%3D2', LiveSession::googleCalendarUrl());
+
+        // Still open between the evenings, closed after the second one (22:00 in Addis Ababa is 19:00 UTC).
+        Carbon::setTestNow('2027-01-02 18:59:00');
+        $this->assertTrue(LiveSession::registrationOpen());
+        Carbon::setTestNow('2027-01-02 19:01:00');
+        $this->assertFalse(LiveSession::registrationOpen());
+    }
+
+    public function test_date_labels_across_months_and_years(): void
+    {
+        $label = fn (string $date, int $days) => LiveSession::dateLabel(LiveSession::parseStart($date), $days);
+
+        $this->assertSame('Sunday & Monday, January 31 & February 1, 2027', $label('2027-01-31', 2)['en']);
+        $this->assertSame('Thursday, December 31, 2026 & Friday, January 1, 2027', $label('2026-12-31', 2)['en']);
+        $this->assertSame('ዓርብ እና ቅዳሜ፣ ታኅሣሥ 30 እና ጥር 1፣ 2019 ዓ.ም', $label('2027-01-08', 2)['am']);
+        $this->assertSame('Friday, January 1, 2027 to Sunday, January 3, 2027', $label('2027-01-01', 3)['en']);
+    }
+
+    public function test_ticket_shows_the_typed_name_and_never_a_stored_one(): void
+    {
+        $this->register();
+        $this->followingRedirects()->register(['full_name' => 'Another Person'])
+            ->assertSee('Another Person')
+            ->assertDontSee('Sara Bekele');
+    }
+
     public function test_ethiopian_dates_and_clock(): void
     {
         $this->assertSame([2019, 4, 23], LiveSession::ethiopianDate(CarbonImmutable::parse('2027-01-01')));
@@ -327,7 +368,7 @@ class LiveSessionRegistrationTest extends TestCase
         $this->get('/admin/manage-live-session')->assertOk()->assertSee('Session settings');
 
         Livewire::test(ManageLiveSession::class)
-            ->assertSee('8:00 ከሰዓት')
+            ->assertSee('8:00 - 10:00 ከሰዓት')
             ->fillForm([
                 'starts_at' => '2027-02-06 20:00:00',
                 'hero.headline.en' => 'A new headline',
@@ -343,7 +384,7 @@ class LiveSessionRegistrationTest extends TestCase
         $this->get('/')
             ->assertSee('A new headline')
             ->assertSee('Free checklist')
-            ->assertSee('2:00 ምሽት (8:00 PM)')
+            ->assertSee('2:00 - 4:00 ምሽት (8:00 PM - 10:00 PM)')
             ->assertSee('What should I check before I buy?');
 
         Livewire::test(ManageLiveSession::class)->callAction('restore');

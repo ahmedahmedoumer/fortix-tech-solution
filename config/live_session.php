@@ -30,9 +30,11 @@ return [
     |   '2027-01-10 20:00' shows 8:00 PM and 2:00 ምሽት
     | While this is null the site says "date coming soon" and hides the countdown.
     */
-    'starts_at' => null,
+    'starts_at' => '2027-01-01 20:00',
 
+    // Length of one evening, and how many evenings in a row at the same time.
     'duration_minutes' => 120,
+    'days' => 2,
 
     // TODO: 'platform' is the name people see. 'join_url' is shown only after registration.
     'platform' => ['en' => 'Online', 'am' => 'በኦንላይን'],
@@ -67,6 +69,8 @@ return [
         'hours' => ['en' => 'hours', 'am' => 'ሰዓት'],
         'minutes' => ['en' => 'min', 'am' => 'ደቂቃ'],
         'seconds' => ['en' => 'sec', 'am' => 'ሰከንድ'],
+        'next_in' => ['en' => 'Next evening starts in', 'am' => 'ቀጣዩ ምሽት ለመጀመር የቀረው'],
+        'evening' => ['en' => 'Evening', 'am' => 'ምሽት'],
         'live_now' => ['en' => 'We are live now', 'am' => 'አሁን በቀጥታ ላይ ነን'],
         'ended' => [
             'en' => 'This session has ended. Join our Telegram channel to hear about the next one.',
@@ -76,6 +80,82 @@ return [
             'en' => 'The date will be announced soon. Register now and we will let you know.',
             'am' => 'ቀኑ በቅርቡ ይገለጻል። አሁን ይመዝገቡ፣ እናሳውቅዎታለን።',
         ],
+    ],
+
+    // Two small tools visitors can use before the session. Their answers stay on their own phone.
+    'try' => [
+        'enabled' => true,
+        'title' => ['en' => 'Try it on your own business', 'am' => 'በራስዎ ንግድ ይሞክሩት'],
+        'intro' => ['en' => 'Two quick tools. No sign-up, and nothing you enter is saved.', 'am' => 'ሁለት ፈጣን መሣሪያዎች። ምዝገባ አያስፈልግም፣ የሚያስገቡትም አይቀመጥም።'],
+        'finder' => [
+            'title' => ['en' => 'Which software fits you?', 'am' => 'የትኛው ሶፍትዌር ይስማማዎታል?'],
+            'question' => ['en' => 'Question', 'am' => 'ጥያቄ'],
+            'result' => ['en' => 'A good first idea for you', 'am' => 'ለእርስዎ ጥሩ የመጀመሪያ ሀሳብ'],
+            'again' => ['en' => 'Start again', 'am' => 'እንደገና ይጀምሩ'],
+            'button' => ['en' => 'Register and learn more', 'am' => 'ይመዝገቡ እና የበለጠ ይወቁ'],
+            // The keys are used by initFinder() in resources/js/live-session.js.
+            'questions' => [
+                'records' => [
+                    'text' => ['en' => 'Where do you write sales and stock today?', 'am' => 'ዛሬ ሽያጭ እና ስቶክ የሚመዘግቡት የት ነው?'],
+                    'answers' => [
+                        'paper' => ['en' => 'On paper, or in my head', 'am' => 'በወረቀት ወይም በጭንቅላቴ'],
+                        'sheet' => ['en' => 'In Excel or on my phone', 'am' => 'በExcel ወይም በስልኬ'],
+                        'software' => ['en' => 'In software already', 'am' => 'አስቀድሞ በሶፍትዌር'],
+                    ],
+                ],
+                'people' => [
+                    'text' => ['en' => 'How many people would use it?', 'am' => 'ስንት ሰዎች ይጠቀሙበታል?'],
+                    'answers' => [
+                        'one' => ['en' => 'Just me', 'am' => 'እኔ ብቻ'],
+                        'few' => ['en' => '2 to 10 people', 'am' => 'ከ2 እስከ 10 ሰዎች'],
+                        'many' => ['en' => 'More than 10', 'am' => 'ከ10 በላይ'],
+                    ],
+                ],
+                'process' => [
+                    'text' => ['en' => 'Is your way of working special?', 'am' => 'የአሠራር ሂደትዎ ልዩ ነው?'],
+                    'answers' => [
+                        'usual' => ['en' => 'No, like most businesses', 'am' => 'አይ፣ እንደ አብዛኛው ንግድ ነው'],
+                        'some' => ['en' => 'A few things are different', 'am' => 'ጥቂት ነገሮች ይለያሉ'],
+                        'special' => ['en' => 'Yes, very different', 'am' => 'አዎ፣ በጣም ይለያል'],
+                    ],
+                ],
+            ],
+            'results' => [
+                'free' => [
+                    'title' => ['en' => 'Start with free software', 'am' => 'በነፃ ሶፍትዌር ይጀምሩ'],
+                    'text' => ['en' => 'A free tool is often enough to get organized. Learn which one to try first, and when you will outgrow it.', 'am' => 'ለመደራጀት ብዙ ጊዜ ነፃ መሣሪያ በቂ ነው። የትኛውን መጀመሪያ መሞከር እንዳለብዎ እና መቼ እንደማይበቃዎት ይማሩ።'],
+                ],
+                'choose' => [
+                    'title' => ['en' => 'Look at ready-made software', 'am' => 'የተዘጋጁ ሶፍትዌሮችን ይመልከቱ'],
+                    'text' => ['en' => 'Others have already solved most of what you need. Learn how to compare offers before you pay.', 'am' => 'የሚያስፈልግዎትን አብዛኛውን ሌሎች ቀድመው ፈትተውታል። ከመክፈልዎ በፊት አማራጮችን እንዴት ማወዳደር እንደሚችሉ ይማሩ።'],
+                ],
+                'build' => [
+                    'title' => ['en' => 'Think about your own system', 'am' => 'የራስዎን ሲስተም ያስቡ'],
+                    'text' => ['en' => 'Ready-made software may not fit the way you work. Learn what to write down before anyone starts building.', 'am' => 'የተዘጋጀ ሶፍትዌር ከአሠራርዎ ጋር ላይስማማ ይችላል። መገንባት ከመጀመሩ በፊት ምን መጻፍ እንዳለብዎ ይማሩ።'],
+                ],
+            ],
+        ],
+        'calculator' => [
+            'title' => ['en' => 'What does manual work cost you?', 'am' => 'በእጅ የሚሠራ ሥራ ምን ያህል ያስወጣዎታል?'],
+            'intro' => ['en' => 'These are example numbers. Move the sliders to yours.', 'am' => 'እነዚህ ምሳሌ ቁጥሮች ናቸው። ወደ እርስዎ ቁጥሮች ያስተካክሉ።'],
+            // [lowest, highest, step, example]
+            'fields' => [
+                'people' => ['label' => ['en' => 'People who do paperwork', 'am' => 'የወረቀት ሥራ የሚሠሩ ሰዎች'], 'range' => [1, 30, 1, 2]],
+                'hours' => ['label' => ['en' => 'Hours each person spends per week', 'am' => 'እያንዳንዱ ሰው በሳምንት የሚያጠፋው ሰዓት'], 'range' => [1, 40, 1, 5]],
+                'pay' => ['label' => ['en' => 'Cost of one work hour, in birr', 'am' => 'የአንድ የሥራ ሰዓት ወጪ በብር'], 'range' => [20, 1000, 10, 100]],
+            ],
+            'result' => ['en' => 'birr every month', 'am' => 'ብር በየወሩ'],
+            'hours_result' => ['en' => 'hours of work every month', 'am' => 'የሥራ ሰዓት በየወሩ'],
+            'note' => ['en' => 'Software will not remove all of it. In the session you learn which part it can.', 'am' => 'ሶፍትዌር ሁሉንም አያስቀርም። የትኛውን ክፍል ሊያስቀር እንደሚችል በሴሽኑ ይማራሉ።'],
+        ],
+    ],
+
+    'ticket' => [
+        'label' => ['en' => 'Free ticket', 'am' => 'ነፃ ትኬት'],
+        'your_name' => ['en' => 'Your name here', 'am' => 'ስምዎ እዚህ ይሆናል'],
+        'hint' => ['en' => 'Your ticket fills in as you type.', 'am' => 'ሲጽፉ ትኬትዎ ይሞላል።'],
+        'joining' => ['en' => 'I am joining', 'am' => 'እኔም እሳተፋለሁ'],
+        'save' => ['en' => 'Share my ticket picture', 'am' => 'የትኬቴን ምስል አጋራ'],
     ],
 
     // 'icon' must be one of LiveSession::ICONS.

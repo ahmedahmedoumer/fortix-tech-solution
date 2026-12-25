@@ -91,6 +91,8 @@ class LiveSessionRegistrationController extends Controller
         $request->session()->put('live_session_registered', [
             'id' => LiveSession::id(),
             'already' => ! $registration->wasRecentlyCreated,
+            // What this visitor typed, never a stored name: someone else may have used the phone number.
+            'name' => $data['full_name'],
         ]);
 
         return redirect()->to(LiveSession::shareUrl());
