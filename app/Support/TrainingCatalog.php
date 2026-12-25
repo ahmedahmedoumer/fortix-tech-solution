@@ -97,7 +97,7 @@ class TrainingCatalog
 
         $end = $start->copy()->addMinutes(self::durationMinutes($session));
         $dates = $start->copy()->utc()->format('Ymd\THis\Z').'/'.$end->copy()->utc()->format('Ymd\THis\Z');
-        $details = trim($session['title_am']."\n".$session['title_en']."\nDuration: ".$session['duration']);
+        $details = trim($session['title_en']."\n".$session['title_am']."\nDuration: ".$session['duration']);
 
         if ($session['platform_link'] !== '') {
             $details .= "\n".$session['platform_link'];

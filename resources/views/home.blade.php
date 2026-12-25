@@ -342,7 +342,7 @@
                             <p class="font-display text-xl lg:text-2xl font-medium leading-relaxed tracking-tight text-fortix-text">“<x-t :text="$t['quote']" />”</p>
                             <div class="mt-8">
                                 @if (! empty($t['photo']))
-                                    <img src="{{ asset($t['photo']) }}" alt="" width="64" height="64" loading="lazy" class="mx-auto mb-3 h-16 w-16 rounded-full object-cover">
+                                    <img src="{{ LiveSession::imageUrl($t['photo']) }}" alt="" width="64" height="64" loading="lazy" class="mx-auto mb-3 h-16 w-16 rounded-full object-cover">
                                 @endif
                                 <p class="font-semibold text-fortix-gold">{{ $t['name'] }}</p>
                                 <p class="text-sm text-fortix-muted"><x-t :text="$t['role']" /></p>

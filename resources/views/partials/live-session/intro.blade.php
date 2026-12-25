@@ -1,60 +1,27 @@
 @php $s = config('live_session'); @endphp
 
-{{-- WHO IS THIS FOR --}}
-<section id="audience" class="section-compact scroll-mt-24">
-    <div class="container-fortix">
-        <h2 class="heading-session reveal"><x-t :text="$s['audience']['title']" /></h2>
-        <div class="mt-8 grid gap-5 lg:grid-cols-2">
-            @foreach ($s['audience']['cards'] as $card)
-                <article class="card card-hover reveal flex flex-col p-6 sm:p-8">
-                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-fortix-gold/15 text-fortix-gold">
-                        <i data-lucide="{{ $card['icon'] }}" class="h-6 w-6"></i>
-                    </div>
-                    <h3 class="mt-5 text-xl font-bold leading-snug text-white"><x-t :text="$card['title']" /></h3>
-                    <p class="mt-3 text-white/85"><x-t :text="$card['text']" /></p>
-                    @if (! empty($card['path']))
-                        <ol class="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm font-semibold text-white" lang="en">
-                            @foreach ($card['path'] as $step)
-                                <li class="flex items-center gap-2">
-                                    <span class="rounded-lg border border-fortix-emerald/30 bg-fortix-emerald/10 px-2.5 py-1">{{ $step }}</span>
-                                    @unless ($loop->last)<span class="text-fortix-muted" aria-hidden="true">→</span>@endunless
-                                </li>
-                            @endforeach
-                        </ol>
-                    @endif
-                    <ul class="mb-7 mt-5 space-y-2 text-white/85">
-                        @foreach ($card['points'] as $point)
-                            <li class="flex gap-3"><i data-lucide="check" class="mt-1 h-5 w-5 shrink-0 text-fortix-emerald"></i><span><x-t :text="$point" /></span></li>
-                        @endforeach
-                    </ul>
-                    <a href="{{ route('home', ['audience' => $card['role']]) }}#register" data-audience="{{ $card['role'] }}" class="btn-primary mt-auto w-full"><x-t :text="$card['button']" /></a>
-                </article>
-            @endforeach
-        </div>
-        <div class="reveal mt-5 flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <p class="text-white"><x-t :text="$s['audience']['services_line']" /></p>
-            <a href="#contact" class="btn-secondary shrink-0"><x-t :text="$s['audience']['services_button']" /></a>
-        </div>
-    </div>
-</section>
-
-{{-- WHAT YOU WILL LEARN --}}
+{{-- WHAT WE WILL COVER --}}
+@if ($s['learn']['items'])
 <section id="training" class="section-compact scroll-mt-24">
     <div class="container-fortix">
-        <h2 class="heading-session reveal"><x-t :text="$s['learn']['title']" /></h2>
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="reveal max-w-2xl">
+            <h2 class="heading-session"><x-t :text="$s['learn']['title']" /></h2>
+            <p class="mt-3 text-white/85"><x-t :text="$s['learn']['intro']" /></p>
+        </div>
+        <ol class="agenda mt-8">
             @foreach ($s['learn']['items'] as $item)
-                <div class="card reveal flex gap-4 p-5 sm:block sm:p-6">
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-fortix-emerald/15 text-fortix-emerald">
+                <li class="agenda-card spotlight reveal">
+                    <span class="agenda-number" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-fortix-emerald/15 text-fortix-emerald">
                         <i data-lucide="{{ $item['icon'] }}" class="h-5 w-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-bold leading-snug text-white sm:mt-4 sm:text-lg"><x-t :text="$item['title']" /></h3>
+                    </span>
+                    <div class="relative">
+                        <h3 class="text-lg font-bold leading-snug text-white"><x-t :text="$item['title']" /></h3>
                         <p class="mt-1.5 text-[0.9375rem] text-fortix-muted"><x-t :text="$item['text']" /></p>
                     </div>
-                </div>
+                </li>
             @endforeach
-        </div>
+        </ol>
 
         @if ($s['gifts'])
             <div class="reveal mt-5 rounded-2xl border border-fortix-gold/30 bg-fortix-gold/10 p-5 sm:p-6">
@@ -68,6 +35,96 @@
         @endif
     </div>
 </section>
+@endif
+
+{{-- THREE WAYS TO GET SOFTWARE --}}
+@if ($s['ways']['cards'])
+<section id="ways" class="section-compact scroll-mt-24">
+    <div class="container-fortix">
+        <div class="reveal max-w-2xl">
+            <h2 class="heading-session"><x-t :text="$s['ways']['title']" /></h2>
+            <p class="mt-3 text-white/85"><x-t :text="$s['ways']['intro']" /></p>
+        </div>
+        <div class="mt-8 grid gap-5 lg:grid-cols-3">
+            @foreach ($s['ways']['cards'] as $card)
+                <article class="card reveal flex flex-col p-6">
+                    <div class="flex items-center gap-4">
+                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-fortix-gold/15 text-fortix-gold"><i data-lucide="{{ $card['icon'] }}" class="h-6 w-6"></i></span>
+                        <h3 class="text-xl font-bold leading-snug text-white"><x-t :text="$card['title']" /></h3>
+                    </div>
+                    <dl class="mb-6 mt-5 divide-y divide-white/10">
+                        @foreach (['best' => 'text-fortix-emerald', 'cost' => 'text-white', 'watch' => 'text-fortix-gold'] as $key => $color)
+                            <div class="py-3">
+                                <dt class="text-sm font-semibold {{ $color }}"><x-t :text="$s['ways']['labels'][$key]" /></dt>
+                                <dd class="mt-1 text-white/85"><x-t :text="$card[$key]" /></dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                    <a href="{{ route('home', ['interest' => $card['interest']]) }}#register" data-interest="{{ $card['interest'] }}" class="btn-secondary mt-auto w-full"><x-t :text="$card['button']" /><i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- BUYING CHECKLIST --}}
+@if ($s['checklist']['items'])
+<section id="checklist" class="section-compact scroll-mt-24">
+    <div class="container-fortix">
+        <div class="reveal checklist-panel grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12 lg:p-10" data-checklist>
+            <div>
+                <h2 class="heading-session"><x-t :text="$s['checklist']['title']" /></h2>
+                <p class="mt-3 text-white/85"><x-t :text="$s['checklist']['intro']" /></p>
+                <div class="mt-6 hidden lg:block">@include('partials.live-session.checklist-result')</div>
+            </div>
+            <div>
+                <ul class="grid gap-2">
+                    @foreach ($s['checklist']['items'] as $item)
+                        <li>
+                            <label class="check-row">
+                                <input type="checkbox" class="h-6 w-6 shrink-0 accent-fortix-emerald" autocomplete="off">
+                                <span><x-t :text="$item" /></span>
+                            </label>
+                        </li>
+                    @endforeach
+                </ul>
+                <div class="mt-6 lg:hidden">@include('partials.live-session.checklist-result')</div>
+            </div>
+        </div>
+    </div>
+</section>
+@endif
+
+{{-- TOOLS --}}
+<section id="tools" class="section-compact scroll-mt-24">
+    <div class="container-fortix">
+        @if ($s['tools']['free'] || $s['tools']['build'])
+            <h2 class="heading-session reveal"><x-t :text="$s['tools']['title']" /></h2>
+            <div class="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-12">
+                @foreach (['free' => 'gift', 'build' => 'wrench'] as $list => $icon)
+                    @if ($s['tools'][$list])
+                        <div class="reveal">
+                            <h3 class="flex items-center gap-3 text-lg font-bold text-white"><i data-lucide="{{ $icon }}" class="h-5 w-5 text-fortix-gold"></i><x-t :text="$s['tools'][$list.'_title']" /></h3>
+                            <ul class="mt-4 divide-y divide-white/10 border-y border-white/10">
+                                @foreach ($s['tools'][$list] as $tool)
+                                    <li class="py-4">
+                                        <p class="font-semibold text-fortix-emerald">{{ $tool['name'] }}</p>
+                                        <p class="mt-1 text-[0.9375rem] text-white/85"><x-t :text="$tool['text']" /></p>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                @endforeach
+            </div>
+        @endif
+        <div class="reveal mt-8 flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <p class="text-white"><x-t :text="$s['tools']['services_line']" /></p>
+            <a href="#contact" class="btn-secondary shrink-0"><x-t :text="$s['tools']['services_button']" /></a>
+        </div>
+    </div>
+</section>
 
 {{-- TEACHERS --}}
 @if ($s['teachers'])
@@ -78,7 +135,7 @@
             @foreach ($s['teachers'] as $teacher)
                 <article class="card reveal flex items-center gap-4 p-5">
                     @if (! empty($teacher['photo']))
-                        <img src="{{ asset($teacher['photo']) }}" alt="" width="88" height="88" loading="lazy" decoding="async" class="h-22 w-22 shrink-0 rounded-2xl object-cover">
+                        <img src="{{ \App\Support\LiveSession::imageUrl($teacher['photo']) }}" alt="" width="88" height="88" loading="lazy" decoding="async" class="h-22 w-22 shrink-0 rounded-2xl object-cover">
                     @else
                         <span class="flex h-22 w-22 shrink-0 items-center justify-center rounded-2xl bg-fortix-forest font-display text-3xl font-bold text-white" aria-hidden="true">{{ mb_substr($teacher['name']['en'], 0, 1) }}</span>
                     @endif

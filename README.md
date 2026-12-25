@@ -63,16 +63,17 @@ Visit:
 
 ## Free live session
 
-All session text (EN/አማ), the date, live link, teachers, gifts, testimonials and FAQ are in
-`config/live_session.php`. Empty values are hidden on the website.
+The homepage promotes a free live session for business owners. Manage it in the admin panel:
 
-1. Set `name`, `starts_at` (Addis Ababa time, `2027-01-10 14:00`) and `join_url`.
-2. Run `php artisan optimize:clear && php artisan optimize`, or push to `master`.
-3. See registrations at `/admin/live-session-registrations` and export them to Excel or CSV.
-4. For the next session, change `id` and `starts_at`. Set `enabled` to `false` to hide the session.
+- **Free session > Session settings:** date, live link, headline, topics, buying checklist, tools, teachers, gifts, FAQ.
+  Changes show immediately. Empty lists are hidden. `config/live_session.php` holds the starting values.
+- **Free session > Registrations:** follow-up status, notes, call and WhatsApp links, Excel and CSV export.
+- **Training > Business types:** adds more choices to the "Your business" question.
 
-Links for ads can preselect the audience: `/?lang=am&audience=student#register` or
-`/?lang=am&audience=business_owner#register`.
+For the next session, change the date and the session code. Turn the first switch off to show the normal homepage.
+
+Links can preselect a need: `/?interest=free#register` (`understand`, `choose`, `free`, `build`).
+Add `lang=am` for Amharic. English is the default.
 
 Confirmation emails are sent only after a real `MAIL_MAILER` is set in `.env`.
 

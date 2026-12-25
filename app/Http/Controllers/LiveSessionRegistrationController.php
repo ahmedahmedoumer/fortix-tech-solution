@@ -36,13 +36,15 @@ class LiveSessionRegistrationController extends Controller
         $telegram = preg_replace('~^(?:https?://)?(?:t\.me/|@)~i', '', trim((string) $request->string('telegram')));
 
         $validator = Validator::make([
-            ...$request->only(['full_name', 'role', 'email', 'learning_goal', 'consent']),
+            ...$request->only(['full_name', 'business_type', 'business_name', 'interest', 'email', 'learning_goal', 'consent']),
             'phone' => $rawPhone === '' ? null : (LiveSession::normalizePhone($rawPhone) ?? false),
             'telegram' => $telegram ?: null,
         ], [
             'full_name' => ['required', 'string', 'min:2', 'max:120'],
             'phone' => ['required', 'string'],
-            'role' => ['required', 'string', Rule::in(array_keys(config('live_session.form.roles')))],
+            'business_type' => ['required', 'string', Rule::in(array_keys(LiveSession::businessTypes()))],
+            'business_name' => ['nullable', 'string', 'max:120'],
+            'interest' => ['nullable', 'string', Rule::in(array_keys(config('live_session.form.interests')))],
             'email' => ['nullable', 'email', 'max:160'],
             'telegram' => ['nullable', 'regex:/^[A-Za-z][A-Za-z0-9_]{3,31}$/'],
             'learning_goal' => ['nullable', 'string', 'max:200'],
@@ -51,7 +53,9 @@ class LiveSessionRegistrationController extends Controller
             'full_name.*' => 'name_required',
             'phone.required' => 'phone_required',
             'phone.string' => 'phone_invalid',
-            'role.*' => 'role_required',
+            'business_type.*' => 'business_type_required',
+            'business_name.*' => 'goal_long',
+            'interest.*' => 'failed',
             'email.*' => 'email_invalid',
             'telegram.*' => 'telegram_invalid',
             'learning_goal.*' => 'goal_long',
@@ -68,7 +72,9 @@ class LiveSessionRegistrationController extends Controller
             ['session_key' => LiveSession::id(), 'phone' => $data['phone']],
             [
                 'full_name' => trim($data['full_name']),
-                'role' => $data['role'],
+                'business_type' => $data['business_type'],
+                'business_name' => $data['business_name'] ?? null,
+                'interest' => $data['interest'] ?? null,
                 'email' => $data['email'] ?? null,
                 'telegram' => $data['telegram'] ?? null,
                 'learning_goal' => $data['learning_goal'] ?? null,
@@ -113,7 +119,7 @@ class LiveSessionRegistrationController extends Controller
         $writer = $format === 'xlsx' ? new XlsxWriter : new CsvWriter;
         $writer->openToFile($path);
         $writer->addRow(Row::fromValues([
-            'ID', 'Session', 'Full name', 'Phone', 'I am a', 'Email', 'Telegram', 'Wants to learn', 'Language', 'Registered at',
+            'ID', 'Session', 'Full name', 'Phone', 'Business type', 'Business name', 'Needs most', 'Problem to solve', 'Email', 'Telegram', 'Status', 'Notes', 'Language', 'Registered at',
         ]));
 
         foreach (LiveSessionRegistration::query()->lazyById(500) as $row) {
@@ -123,10 +129,14 @@ class LiveSessionRegistrationController extends Controller
                 self::safeCell($row->full_name),
                 // Spaces keep Excel from turning the number into 2.51912E+11.
                 preg_replace('/^(\+251)(\d{2})(\d{3})(\d{4})$/', '$1 $2 $3 $4', $row->phone),
-                $row->roleLabel(),
+                self::safeCell($row->businessTypeLabel()),
+                self::safeCell($row->business_name),
+                $row->interestLabel(),
+                self::safeCell($row->learning_goal),
                 self::safeCell($row->email),
                 $row->telegram ? 't.me/'.$row->telegram : '',
-                self::safeCell($row->learning_goal),
+                LiveSessionRegistration::STATUSES[$row->status] ?? $row->status,
+                self::safeCell($row->notes),
                 $row->locale,
                 $row->created_at->timezone('Africa/Addis_Ababa')->format('Y-m-d H:i'),
             ]));

@@ -3,7 +3,8 @@ const lang = () => (document.documentElement.dataset.uiLang === 'am' ? 'am' : 'e
 
 export function initLiveSession() {
     initSessionCountdown();
-    initAudienceButtons();
+    initInterestButtons();
+    initChecklist();
     initSessionForm();
     initShare();
     initStickyBar();
@@ -31,10 +32,10 @@ function initSessionCountdown() {
     tick();
 }
 
-function initAudienceButtons() {
-    document.querySelectorAll('[data-audience]').forEach((link) => {
+function initInterestButtons() {
+    document.querySelectorAll('[data-interest]').forEach((link) => {
         link.addEventListener('click', (event) => {
-            const radio = document.querySelector(`#live-session-form input[name="role"][value="${CSS.escape(link.dataset.audience)}"]`);
+            const radio = document.querySelector(`#live-session-form input[name="interest"][value="${CSS.escape(link.dataset.interest)}"]`);
             if (!radio) return; // success screen is showing: follow the normal link
             event.preventDefault();
             radio.checked = true;
@@ -45,6 +46,21 @@ function initAudienceButtons() {
     });
 }
 
+function initChecklist() {
+    const root = document.querySelector('[data-checklist]');
+    if (!root) return;
+    const boxes = [...root.querySelectorAll('input[type="checkbox"]')];
+    const paint = () => {
+        const share = boxes.filter((box) => box.checked).length / boxes.length;
+        const level = share < 0.5 ? 'low' : share < 1 ? 'mid' : 'high';
+        root.querySelectorAll('[data-checklist-count]').forEach((el) => { el.textContent = Math.round(share * boxes.length); });
+        root.querySelectorAll('[data-checklist-bar]').forEach((el) => { el.style.transform = `scaleX(${share})`; });
+        root.querySelectorAll('[data-checklist-result]').forEach((el) => { el.hidden = el.dataset.checklistResult !== level; });
+    };
+    root.addEventListener('change', paint);
+    paint();
+}
+
 // Same rules as LiveSessionRegistrationController. The server always checks again.
 const rules = {
     full_name: (value) => (value.length < 2 ? 'name_required' : null),
@@ -52,7 +68,7 @@ const rules = {
         if (!value) return 'phone_required';
         return /^(?:(?:\+|00)?251)?0?[79]\d{8}$/.test(value.replace(/[\s().-]+/g, '')) ? null : 'phone_invalid';
     },
-    role: (value) => (value ? null : 'role_required'),
+    business_type: (value) => (value ? null : 'business_type_required'),
     email: (value) => (!value || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? null : 'email_invalid'),
     telegram: (value) => (!value || /^(?:(?:https?:\/\/)?t\.me\/|@)?[a-z]\w{3,31}$/i.test(value) ? null : 'telegram_invalid'),
     consent: (value) => (value ? null : 'consent_required'),
