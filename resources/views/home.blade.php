@@ -1,6 +1,18 @@
 @extends('layouts.app')
 
-@section('title', $settings['meta_title'] ?? ($settings['company_name'] ?? 'Fortix Tech Solutions'))
+@php
+    use App\Support\Contact;
+    use App\Support\LiveSession;
+@endphp
+
+@if (LiveSession::registrationOpen())
+    @section('title', config('live_session.seo.title'))
+    @section('description', config('live_session.seo.description'))
+    @section('og_image', asset(config('live_session.seo.image')))
+    @section('twitter_card', 'summary_large_image')
+@else
+    @section('title', $settings['meta_title'] ?? ($settings['company_name'] ?? 'Fortix Tech Solutions'))
+@endif
 
 @section('content')
 @php
@@ -30,13 +42,6 @@
         ['title' => 'Enterprise', 'desc' => 'Grow with custom software shaped around your organization. We help larger teams modernize systems without losing what already works.', 'icon' => 'building-2'],
     ];
 
-    $process = [
-        ['step' => '01', 'title' => 'Discover', 'desc' => 'Start with a clear understanding of your goals and challenges. We listen first so every decision supports your business needs.'],
-        ['step' => '02', 'title' => 'Design', 'desc' => 'Shape an experience that feels simple and professional. We turn ideas into clear flows before a single line of code is written.'],
-        ['step' => '03', 'title' => 'Build', 'desc' => 'Develop reliable software with care and consistency. We ship in stages so you can see progress and stay involved.'],
-        ['step' => '04', 'title' => 'Launch & Scale', 'desc' => 'Go live with confidence and keep improving. We support launch, measure results, and help your product grow over time.'],
-    ];
-
     $whyItems = [
         ['title' => 'Practical products', 'desc' => 'Build with a team focused on real business outcomes. We create software people use every day, not just presentations.', 'icon' => 'rocket'],
         ['title' => 'Local understanding', 'desc' => 'Work with a partner based in Addis Ababa who understands Ethiopia. We combine local insight with modern international standards.', 'icon' => 'globe'],
@@ -44,11 +49,7 @@
         ['title' => 'Proven results', 'desc' => 'Trust a team already serving 100+ clients and 1,000+ students. Our products show what careful delivery can achieve.', 'icon' => 'badge-check'],
     ];
 
-    $testimonials = [
-        ['quote' => 'Fortix helped us bring order to our inventory work. ZemenStock is reliable, easy to use, and built for the way our team operates.', 'name' => 'Operations Lead', 'role' => 'Retail Partner', 'company' => 'ZemenStock Client'],
-        ['quote' => 'SkillXPlus made it easier to train our engineers with courses that feel practical. The platform is clear, useful, and ready for real learning.', 'name' => 'Training Coordinator', 'role' => 'Education Partner', 'company' => 'SkillXPlus'],
-        ['quote' => 'Working with Fortix felt like true partnership from the first conversation. They listened carefully and delivered software that fits our business.', 'name' => 'Founder', 'role' => 'Hospitality Business', 'company' => 'Langan Berlin'],
-    ];
+    $testimonials = config('live_session.testimonials');
 
     $faqs = [
         ['q' => 'What services does Fortix Tech Solutions provide?', 'a' => 'We help businesses grow with software development, digital marketing, SaaS products, cloud solutions, and IT consultancy. From first ideas to finished platforms, we support your digital journey.'],
@@ -59,107 +60,48 @@
     ];
 @endphp
 
-{{-- HERO --}}
-<section id="home" class="relative overflow-hidden pt-16 lg:pt-24 pb-20 lg:pb-28 section-white">
-    <div class="pointer-events-none absolute inset-0 overflow-hidden">
-        <div class="hero-orb absolute -top-24 -left-24 h-96 w-96 rounded-full bg-fortix-emerald/10 blur-3xl"></div>
-        <div class="hero-orb absolute top-40 right-0 h-80 w-80 rounded-full bg-fortix-gold/15 blur-3xl" style="animation-delay:1s"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(31,110,67,0.06),_transparent_55%)]"></div>
-    </div>
+@if (LiveSession::enabled())
+    @include('partials.live-session.hero')
+    @include('partials.live-session.intro')
+@else
+    @include('partials.hero-company')
+@endif
 
-    <div class="container-fortix relative">
-        <div class="grid items-center gap-14 lg:grid-cols-12">
-            <div class="lg:col-span-7">
-                <div class="reveal">
-                    <span class="eyebrow mb-5">
-                        <span class="h-1.5 w-1.5 rounded-full bg-fortix-gold"></span>
-                        {{ $settings['tagline'] ?? 'Software and digital solutions designed for Ethiopia' }}
-                    </span>
-                </div>
-
-                <h1 class="reveal heading mt-4 max-w-3xl !text-3xl md:!text-3xl lg:!text-5xl !leading-tight !font-bold" style="--i:1">
-                    Build digital solutions that
-                    <span class="gradient-text">move your business forward</span>
-                </h1>
-
-                <p class="reveal lead mt-6 max-w-xl" style="--i:2">
-                    {{ $settings['hero_subtitle'] ?? 'Grow with software, products, and digital marketing designed for Ethiopia. From personal platforms to business systems, we provide the foundation your digital journey needs.' }}
-                </p>
-
-                <div class="reveal mt-9 flex flex-wrap gap-3" style="--i:3">
-                    <a href="{{ $settings['hero_cta_link'] ?? '#contact' }}" class="btn-primary">
-                        {{ $settings['hero_cta_text'] ?? 'Start your project' }}
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </a>
-                    <a href="#products" class="btn-secondary">Explore our products</a>
-                </div>
-
-                <div class="reveal mt-12 flex flex-wrap items-center gap-6 border-t border-fortix-border pt-8" style="--i:4">
-                    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-fortix-muted">Trusted by teams across Ethiopia</p>
-                    <div class="flex flex-wrap gap-2">
-                        @foreach(['ZemenStock', 'SkillXPlus', 'Adewire', 'Addis General Service', 'Langan Berlin'] as $brand)
-                            <span class="rounded-full border border-fortix-border bg-fortix-bg px-3 py-1 text-xs font-medium text-fortix-muted">{{ $brand }}</span>
-                        @endforeach
+{{-- PROCESS --}}
+<section id="process" class="section-compact scroll-mt-24">
+    <div class="container-fortix">
+        <h2 class="heading-session reveal"><x-t :text="config('live_session.process.title')" /></h2>
+        <ol class="reveal mt-8 grid gap-3 md:grid-cols-4">
+            @foreach (config('live_session.process.steps') as $step)
+                <li class="flex gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 md:block md:p-5">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-fortix-gold font-display font-bold text-fortix-bg" aria-hidden="true">{{ $loop->iteration }}</span>
+                    <div>
+                        <h3 class="font-bold text-white md:mt-3 md:text-lg"><x-t :text="$step['title']" /></h3>
+                        <p class="mt-1 text-sm text-fortix-muted"><x-t :text="$step['text']" /></p>
                     </div>
-                </div>
-            </div>
-
-            <div class="lg:col-span-5 relative">
-                <div class="reveal-scale relative">
-                    <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-fortix-forest/10 via-fortix-emerald/5 to-fortix-gold/20 blur-2xl"></div>
-                    <div class="relative card overflow-hidden p-6 sm:p-8">
-                        <div class="float absolute -right-6 -top-6 h-28 w-28 rounded-3xl bg-fortix-gold/20"></div>
-                        <div class="float-delayed absolute -bottom-8 -left-4 h-24 w-24 rounded-full bg-fortix-emerald/15"></div>
-
-                        <div class="relative space-y-5">
-                            <div class="flex items-center gap-3">
-                                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-fortix-forest text-white">
-                                    <i data-lucide="cpu" class="w-5 h-5"></i>
-                                </div>
-                                <div>
-                                    <p class="text-sm font-semibold text-fortix-text">Fortix product suite</p>
-                                    <p class="text-xs text-fortix-muted">Software, SaaS, and digital growth</p>
-                                </div>
-                            </div>
-
-                            <div class="grid grid-cols-2 gap-3">
-                                @foreach([
-                                    ['label' => 'Clients', 'value' => $settings['clients_count'] ?? '100+'],
-                                    ['label' => 'Students', 'value' => $settings['students_count'] ?? '1,000+'],
-                                    ['label' => 'Products', 'value' => $settings['products_count'] ?? '5+'],
-                                    ['label' => 'Experience', 'value' => $settings['years_experience'] ?? '5+'],
-                                ] as $stat)
-                                    <div class="rounded-2xl border border-fortix-border bg-fortix-bg p-4">
-                                        <p class="stat-value text-2xl font-extrabold" data-counter="{{ $stat['value'] }}">0</p>
-                                        <p class="mt-1 text-xs text-fortix-muted">{{ $stat['label'] }}</p>
-                                    </div>
-                                @endforeach
-                            </div>
-
-                            <div class="rounded-2xl border border-dashed border-fortix-emerald/30 bg-fortix-tint p-4">
-                                <p class="text-sm text-fortix-muted">Build reliable products for retail, education, HR, hospitality, and enterprise teams. We support the industries that keep Ethiopia moving.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+                </li>
+            @endforeach
+        </ol>
     </div>
 </section>
+
+@if (LiveSession::enabled())
+    @include('partials.live-session.register')
+@endif
 
 {{-- STATS BAR --}}
 <section class="section-tint border-y border-fortix-border">
     <div class="container-fortix py-12">
         <div class="grid grid-cols-2 gap-8 md:grid-cols-4 stagger">
             @foreach([
-                ['value' => $settings['clients_count'] ?? '100+', 'label' => 'Trusted Clients'],
-                ['value' => $settings['students_count'] ?? '1,000+', 'label' => 'Students Taught'],
-                ['value' => $settings['products_count'] ?? '5+', 'label' => 'Products Built'],
-                ['value' => $settings['years_experience'] ?? '5+', 'label' => 'Years Experience'],
+                ['value' => $settings['clients_count'] ?? '100+', 'label' => ['en' => 'Trusted Clients', 'am' => 'ደንበኞች']],
+                ['value' => $settings['students_count'] ?? '1,000+', 'label' => ['en' => 'Students Taught', 'am' => 'የተማሩ ተማሪዎች']],
+                ['value' => $settings['products_count'] ?? '5+', 'label' => ['en' => 'Products Built', 'am' => 'የተሠሩ ምርቶች']],
+                ['value' => $settings['years_experience'] ?? '5+', 'label' => ['en' => 'Years Experience', 'am' => 'የሥራ ልምድ (ዓመት)']],
             ] as $i => $stat)
                 <div class="reveal text-center" style="--i:{{ $i }}">
                     <div class="stat-value text-3xl lg:text-4xl font-extrabold" data-counter="{{ $stat['value'] }}">0</div>
-                    <div class="mt-1 text-sm text-fortix-muted">{{ $stat['label'] }}</div>
+                    <div class="mt-1 text-sm text-fortix-muted"><x-t :text="$stat['label']" /></div>
                 </div>
             @endforeach
         </div>
@@ -200,7 +142,7 @@
                         </div>
                         <div>
                             <h3 class="font-semibold text-fortix-text">Talk to our team</h3>
-                            <a href="mailto:{{ $settings['email'] ?? 'info@fortixtech.com' }}" class="text-sm text-fortix-emerald hover:text-emerald-300">{{ $settings['email'] ?? 'info@fortixtech.com' }}</a>
+                            <a href="mailto:{{ Contact::email() }}" class="text-sm text-fortix-emerald hover:text-emerald-300">{{ Contact::email() }}</a>
                         </div>
                     </div>
                 </div>
@@ -290,26 +232,6 @@
     </div>
 </section>
 
-{{-- PROCESS --}}
-<section id="process" class="section section-white">
-    <div class="container-fortix">
-        <div class="mx-auto max-w-2xl text-center reveal">
-            <span class="eyebrow">Development process</span>
-            <h2 class="heading mt-4">Follow a clear path from idea to launch</h2>
-            <p class="lead mt-4 max-w-2xl mx-auto">Start with discovery and finish with a product ready to grow. Our process keeps every step simple, transparent, and focused on your goals.</p>
-        </div>
-        <div class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4 stagger">
-            @foreach($process as $i => $step)
-                <div class="reveal relative card p-6" style="--i:{{ $i }}">
-                    <span class="font-display text-4xl font-extrabold text-white/10">{{ $step['step'] }}</span>
-                    <h3 class="mt-3 text-lg font-bold text-fortix-text">{{ $step['title'] }}</h3>
-                    <p class="mt-2 text-sm text-fortix-muted">{{ $step['desc'] }}</p>
-                </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
 {{-- TECHNOLOGIES --}}
 <section id="technologies" class="section section-tint">
     <div class="container-fortix">
@@ -332,6 +254,8 @@
 {{-- FORTIX PRODUCTS --}}
 @if($fortixProducts->isNotEmpty() || $clientSolutions->isNotEmpty())
 <section id="products" class="section">
+    {{-- The header menu item "Our Work" points here. --}}
+    <span id="our-work" class="block scroll-mt-24"></span>
     <div class="container-fortix">
         @if($fortixProducts->isNotEmpty())
         <div class="reveal mb-16">
@@ -389,7 +313,8 @@
 </section>
 @endif
 
-{{-- TESTIMONIALS --}}
+{{-- TESTIMONIALS: real quotes only, from config/live_session.php --}}
+@if ($testimonials)
 <section id="testimonials" class="section section-white overflow-hidden">
     <div class="container-fortix">
         <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between reveal">
@@ -414,10 +339,13 @@
                     <div class="min-w-full px-1">
                         <div class="glass-card mx-auto max-w-3xl p-8 lg:p-12 text-center">
                             <i data-lucide="quote" class="mx-auto mb-6 h-8 w-8 text-fortix-gold"></i>
-                            <p class="font-display text-xl lg:text-2xl font-medium leading-relaxed tracking-tight text-fortix-text">“{{ $t['quote'] }}”</p>
+                            <p class="font-display text-xl lg:text-2xl font-medium leading-relaxed tracking-tight text-fortix-text">“<x-t :text="$t['quote']" />”</p>
                             <div class="mt-8">
+                                @if (! empty($t['photo']))
+                                    <img src="{{ asset($t['photo']) }}" alt="" width="64" height="64" loading="lazy" class="mx-auto mb-3 h-16 w-16 rounded-full object-cover">
+                                @endif
                                 <p class="font-semibold text-fortix-gold">{{ $t['name'] }}</p>
-                                <p class="text-sm text-fortix-muted">{{ $t['role'] }} · {{ $t['company'] }}</p>
+                                <p class="text-sm text-fortix-muted"><x-t :text="$t['role']" /></p>
                             </div>
                         </div>
                     </div>
@@ -431,6 +359,8 @@
         </div>
     </div>
 </section>
+
+@endif
 
 {{-- NEWS --}}
 @if($news->isNotEmpty())
@@ -505,6 +435,12 @@
             <p class="lead mt-4">Learn more about our services, location, and how we work. Clear answers help you take the next step with confidence.</p>
         </div>
         <div class="mt-12 space-y-3">
+            @if (LiveSession::enabled())
+                @include('partials.live-session.faq')
+                <h3 class="pb-1 pt-8 text-lg font-bold text-white">
+                    <x-t :text="['en' => 'About Fortix', 'am' => 'ስለ ፎርቲክስ']" />
+                </h3>
+            @endif
             @foreach($faqs as $i => $faq)
                 <details class="faq-item card reveal group" style="--i:{{ $i }}">
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6">
@@ -538,12 +474,14 @@
                     </div>
                     <div class="flex gap-3 text-sm text-fortix-muted">
                         <i data-lucide="mail" class="mt-0.5 h-5 w-5 text-fortix-emerald"></i>
-                        <a href="mailto:{{ $settings['email'] ?? 'info@fortixtech.com' }}" class="hover:text-emerald-300">{{ $settings['email'] ?? 'info@fortixtech.com' }}</a>
+                        <a href="mailto:{{ Contact::email() }}" class="hover:text-emerald-300">{{ Contact::email() }}</a>
                     </div>
-                    <div class="flex gap-3 text-sm text-fortix-muted">
-                        <i data-lucide="phone" class="mt-0.5 h-5 w-5 text-fortix-emerald"></i>
-                        <a href="tel:{{ $settings['phone'] ?? '' }}" class="hover:text-emerald-300">{{ $settings['phone'] ?? '+251 XXX XXX XXX' }}</a>
-                    </div>
+                    @if (Contact::phone())
+                        <div class="flex gap-3 text-sm text-fortix-muted">
+                            <i data-lucide="phone" class="mt-0.5 h-5 w-5 text-fortix-emerald"></i>
+                            <a href="tel:{{ preg_replace('/[^+\d]/', '', Contact::phone()) }}" class="hover:text-emerald-300">{{ Contact::phone() }}</a>
+                        </div>
+                    @endif
                 </div>
 
                 <div class="mt-8 overflow-hidden rounded-2xl border border-fortix-border shadow-sm">
@@ -558,7 +496,7 @@
             </div>
 
             <div class="reveal">
-                <form id="contact-form" data-email="{{ $settings['email'] ?? 'info@fortixtech.com' }}" class="card p-6 sm:p-8 space-y-4">
+                <form id="contact-form" data-email="{{ Contact::email() }}" class="card p-6 sm:p-8 space-y-4">
                     <div class="grid gap-4 sm:grid-cols-2">
                         <div>
                             <label class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-fortix-muted">Name</label>

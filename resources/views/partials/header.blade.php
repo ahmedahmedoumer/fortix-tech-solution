@@ -16,7 +16,7 @@
         <div class="header-bar flex items-center justify-between gap-4">
             <a href="{{ route('home') }}#home" class="relative z-10 flex shrink-0 items-center">
                 <img
-                    src="{{ !empty($settings['logo'] ?? null) ? asset('storage/' . $settings['logo']) : asset('images/image.png') }}"
+                    src="{{ !empty($settings['logo'] ?? null) ? asset('storage/' . $settings['logo']) : asset('images/fortix-logo-dark.webp') }}"
                     alt="{{ $settings['company_name'] ?? 'Fortix Tech Solution' }}"
                     class="header-logo h-10 w-auto object-contain lg:h-12"
                     width="160"
@@ -24,7 +24,7 @@
                 >
             </a>
 
-            <div id="desktop-nav" class="relative hidden items-center gap-4 lg:flex">
+            <div id="desktop-nav" class="relative hidden items-center gap-4 xl:flex">
                 @foreach($navigation ?? [] as $item)
                     @if (str_contains(strtolower($item->label), 'service'))
                         <button type="button" class="nav-link" data-mega-open aria-expanded="false" aria-controls="services-mega">
@@ -46,16 +46,15 @@
                     <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
                     <button type="button" data-set-lang="am" aria-pressed="false">አማ</button>
                 </div>
-                <button type="button" class="hidden min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 text-sm text-fortix-muted xl:inline-flex" data-open-palette>
+                <button type="button" class="hidden min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 text-sm text-fortix-muted 2xl:inline-flex" data-open-palette>
                     <span>Search</span>
                     <kbd class="rounded border border-white/15 px-1.5 py-0.5 text-[10px]">Ctrl K</kbd>
                 </button>
-                <a href="{{ url('/#contact') }}" class="btn-primary hidden lg:inline-flex">
-                    <span data-lang="en">Get in Touch</span>
-                    <span data-lang="am" class="am">ያግኙን</span>
+                <a href="{{ url(\App\Support\LiveSession::enabled() ? '/#register' : '/#contact') }}" class="btn-primary hidden whitespace-nowrap xl:inline-flex">
+                    <x-t :text="\App\Support\LiveSession::enabled() ? config('live_session.hero.register') : ['en' => 'Get in Touch', 'am' => 'ያግኙን']" />
                     <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                 </a>
-                <button id="mobile-menu-btn" type="button" class="min-h-11 min-w-11 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 lg:hidden" aria-label="Open menu">
+                <button id="mobile-menu-btn" type="button" class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 hover:bg-white/10 xl:hidden" aria-label="Open menu">
                     <i data-lucide="menu" class="w-5 h-5 text-white"></i>
                 </button>
             </div>

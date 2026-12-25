@@ -10,10 +10,12 @@ export default defineConfig({
             refresh: true,
             fonts: [
                 bunny('Inter', {
-                    weights: [400, 500, 600, 700],
+                    weights: [400, 600],
+                    preload: false,
                 }),
                 bunny('Space Grotesk', {
-                    weights: [500, 600, 700],
+                    weights: [700],
+                    preload: false,
                 }),
             ],
         }),

@@ -168,7 +168,7 @@ export function showToast(message) {
 
 function initToasts() {
     document.querySelectorAll('form').forEach((form) => {
-        if (form.id === 'training-form' || form.id === 'contact-form') return;
+        if (form.id === 'training-form' || form.id === 'contact-form' || form.dataset.noToast !== undefined) return;
         form.addEventListener('submit', () => showToast('Thanks. We have your note.'));
     });
 }
