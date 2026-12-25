@@ -24,6 +24,7 @@ use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Illuminate\Support\Str;
@@ -60,6 +61,7 @@ class ManageLiveSession extends Page
         }
 
         $data['duration_minutes'] = (int) $data['duration_minutes'];
+        $data['days'] = (int) $data['days'];
         $data['checklist']['items'] = array_map(fn (array $item) => $item['text'], $data['checklist']['items']);
         $data['gifts'] = array_map(fn (array $item) => $item['text'], $data['gifts']);
 
@@ -104,18 +106,27 @@ class ManageLiveSession extends Page
                         ->label('Show the free session on the homepage')
                         ->helperText('When this is off, the normal company homepage is shown and registration is closed.'),
                     self::text('name', 'Session name', 120),
-                    Grid::make(2)->schema([
+                    Grid::make(3)->schema([
                         DateTimePicker::make('starts_at')
-                            ->label('Date and time in Addis Ababa')
+                            ->label('First day and time in Addis Ababa')
                             ->seconds(false)
                             ->live()
-                            ->helperText(fn (?string $state) => self::clockPreview($state)),
+                            ->helperText(fn (?string $state, Get $get) => self::clockPreview($state, (int) $get('days'), (int) $get('duration_minutes'))),
                         TextInput::make('duration_minutes')
-                            ->label('Length')
+                            ->label('Length of one day')
                             ->suffix('minutes')
                             ->integer()
                             ->minValue(15)
                             ->maxValue(600)
+                            ->live(onBlur: true)
+                            ->required(),
+                        TextInput::make('days')
+                            ->label('Days in a row')
+                            ->helperText('At the same time each day.')
+                            ->integer()
+                            ->minValue(1)
+                            ->maxValue(7)
+                            ->live(onBlur: true)
                             ->required(),
                     ]),
                     self::text('platform', 'Where', 80),
@@ -153,6 +164,11 @@ class ManageLiveSession extends Page
                     ]),
                 ]),
                 Tab::make('Guide')->icon(Heroicon::OutlinedClipboardDocumentCheck)->schema([
+                    Section::make('Software finder and cost calculator')->collapsible()->schema([
+                        Toggle::make('try.enabled')->label('Show the two tools'),
+                        self::text('try.title', 'Title', 120),
+                        self::area('try.intro', 'Introduction', required: false),
+                    ]),
                     Section::make('Three ways to get software')->collapsible()->schema([
                         self::text('ways.title', 'Title', 120),
                         self::area('ways.intro', 'Introduction', required: false),
@@ -249,7 +265,7 @@ class ManageLiveSession extends Page
         return $values;
     }
 
-    private static function clockPreview(?string $state): string
+    private static function clockPreview(?string $state, int $days, int $minutes): string
     {
         $start = LiveSession::parseStart($state);
 
@@ -257,8 +273,10 @@ class ManageLiveSession extends Page
             return 'While empty, the website says the date is coming soon.';
         }
 
-        return 'Visitors see: '.LiveSession::dateLabel($start)['en'].', '.LiveSession::timeLabel($start)['en']
-            .' · '.LiveSession::dateLabel($start)['am'].'፣ '.LiveSession::timeLabel($start)['am'];
+        $date = LiveSession::dateLabel($start, min(7, max(1, $days)));
+        $time = LiveSession::timeLabel($start, max(1, $minutes));
+
+        return 'Visitors see: '.$date['en'].', '.$time['en'].' · '.$date['am'].'፣ '.$time['am'];
     }
 
     private static function text(string $path, string $label, int $max, bool $required = true): Grid

@@ -18,7 +18,11 @@
 <nav class="sticky-register fixed inset-x-0 bottom-0 z-[45] border-t border-white/10 bg-[#030508]/95 px-3 py-2 md:hidden" aria-label="Quick actions" data-sticky-register>
     <div class="mx-auto flex max-w-lg gap-2">
         @if (\App\Support\LiveSession::enabled())
-            <a href="{{ route('home') }}#register" class="btn-primary min-h-12 flex-[2] !px-3"><x-t :text="config('live_session.hero.register')" /></a>
+            <a href="{{ route('home') }}#register" class="btn-primary min-h-12 flex-[2] !px-3"><span class="text-center leading-tight"><x-t :text="config('live_session.hero.register')" />
+                @if (\App\Support\LiveSession::startsAt() && ! \App\Support\LiveSession::hasEnded())
+                    <span class="block text-xs font-medium tabular-nums" data-countdown-mini hidden></span>
+                @endif
+            </span></a>
         @else
             <a href="{{ route('home') }}#contact" class="btn-primary min-h-12 flex-[2] !px-3"><x-t :text="['en' => 'Get in Touch', 'am' => 'ያግኙን']" /></a>
         @endif

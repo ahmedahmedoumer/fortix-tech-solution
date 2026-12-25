@@ -47,7 +47,30 @@ class LiveSession
 
     public static function endsAt(): ?CarbonImmutable
     {
-        return self::startsAt()?->addMinutes(self::durationMinutes());
+        return self::startsAt()?->addDays(self::days() - 1)->addMinutes(self::durationMinutes());
+    }
+
+    /**
+     * How many days in a row the session runs, at the same time each day.
+     */
+    public static function days(): int
+    {
+        return min(7, max(1, (int) config('live_session.days', 1)));
+    }
+
+    /**
+     * Start and end of each day, for the countdown.
+     *
+     * @return array<int, array{start: string, end: string}>
+     */
+    public static function schedule(): array
+    {
+        $start = self::startsAt();
+
+        return $start ? array_map(fn (int $day) => [
+            'start' => $start->addDays($day)->toIso8601String(),
+            'end' => $start->addDays($day)->addMinutes(self::durationMinutes())->toIso8601String(),
+        ], range(0, self::days() - 1)) : [];
     }
 
     public static function hasEnded(): bool
@@ -92,30 +115,50 @@ class LiveSession
     }
 
     /**
-     * @return array{en: string, am: string}|null
-     */
-    public static function dateLabel(?CarbonImmutable $start = null): ?array
-    {
-        $start ??= self::startsAt();
-
-        if (! $start) {
-            return null;
-        }
-
-        [$year, $month, $day] = self::ethiopianDate($start);
-
-        return [
-            'en' => $start->format('l, F j, Y'),
-            'am' => self::DAYS_AM[$start->dayOfWeek].'፣ '.self::MONTHS_AM[$month - 1].' '.$day.'፣ '.$year.' ዓ.ም',
-        ];
-    }
-
-    /**
-     * Both clocks, in both languages, from one start time.
+     * One day, two days ("January 1 & 2") or first to last day.
      *
      * @return array{en: string, am: string}|null
      */
-    public static function timeLabel(?CarbonImmutable $start = null): ?array
+    public static function dateLabel(?CarbonImmutable $start = null, ?int $days = null): ?array
+    {
+        $start ??= self::startsAt();
+        $days ??= self::days();
+
+        if (! $start) {
+            return null;
+        }
+
+        $last = $start->addDays($days - 1);
+        [$year, $month, $day] = self::ethiopianDate($start);
+        [$lastYear, $lastMonth, $lastDay] = self::ethiopianDate($last);
+
+        $en = $start->format('l, F j, Y');
+        $am = self::DAYS_AM[$start->dayOfWeek].'፣ '.self::MONTHS_AM[$month - 1]." {$day}፣ {$year} ዓ.ም";
+
+        if ($days === 2) {
+            $weekdays = $start->format('l').' & '.$last->format('l');
+            $en = match (true) {
+                $start->isSameMonth($last) => "{$weekdays}, ".$start->format('F j').' & '.$last->format('j, Y'),
+                $start->isSameYear($last) => "{$weekdays}, ".$start->format('F j').' & '.$last->format('F j, Y'),
+                default => "{$en} & ".$last->format('l, F j, Y'),
+            };
+            $lastAm = $month === $lastMonth ? $lastDay : self::MONTHS_AM[$lastMonth - 1].' '.$lastDay;
+            $am = self::DAYS_AM[$start->dayOfWeek].' እና '.self::DAYS_AM[$last->dayOfWeek].'፣ '
+                .self::MONTHS_AM[$month - 1]." {$day}".($year === $lastYear ? '' : "፣ {$year}")." እና {$lastAm}፣ {$lastYear} ዓ.ም";
+        } elseif ($days > 2) {
+            $en .= ' to '.$last->format('l, F j, Y');
+            $am = "ከ{$am} እስከ ".self::DAYS_AM[$last->dayOfWeek].'፣ '.self::MONTHS_AM[$lastMonth - 1]." {$lastDay}፣ {$lastYear} ዓ.ም";
+        }
+
+        return ['en' => $en, 'am' => $am];
+    }
+
+    /**
+     * Start and end on both clocks, in both languages, from one start time.
+     *
+     * @return array{en: string, am: string}|null
+     */
+    public static function timeLabel(?CarbonImmutable $start = null, ?int $minutes = null): ?array
     {
         $start ??= self::startsAt();
 
@@ -123,12 +166,15 @@ class LiveSession
             return null;
         }
 
-        $international = $start->format('g:i A');
+        $end = $start->addMinutes($minutes ?? self::durationMinutes());
+        $international = $start->format('g:i A').' - '.$end->format('g:i A');
         [$clock, $period] = self::ethiopianClock($start);
+        [$endClock, $endPeriod] = self::ethiopianClock($end);
+        $am = $period === $endPeriod ? "{$clock} - {$endClock} {$period}" : "{$clock} {$period} - {$endClock} {$endPeriod}";
 
         return [
-            'en' => "{$international} ({$clock} Ethiopian time)",
-            'am' => "{$clock} {$period} ({$international})",
+            'en' => "{$international} ({$clock} - {$endClock} Ethiopian time)",
+            'am' => "{$am} ({$international})",
         ];
     }
 
@@ -216,6 +262,7 @@ class LiveSession
             'starts_at' => self::startsAt(),
             'duration' => self::durationMinutes().' min',
             'duration_minutes' => self::durationMinutes(),
+            'days' => self::days(),
             'platform_link' => (string) self::joinUrl(),
         ];
     }

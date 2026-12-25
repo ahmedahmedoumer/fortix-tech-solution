@@ -65,12 +65,15 @@ Visit:
 
 The homepage promotes a free live session for business owners. Manage it in the admin panel:
 
-- **Free session > Session settings:** date, live link, headline, topics, buying checklist, tools, teachers, gifts, FAQ.
+- **Free session > Session settings:** first day, number of days, length, live link, headline, topics, buying checklist, tools, teachers, gifts, FAQ.
   Changes show immediately. Empty lists are hidden. `config/live_session.php` holds the starting values.
 - **Free session > Registrations:** follow-up status, notes, call and WhatsApp links, Excel and CSV export.
 - **Training > Business types:** adds more choices to the "Your business" question.
 
 For the next session, change the date and the session code. Turn the first switch off to show the normal homepage.
+
+The software finder and cost calculator texts are in `config/live_session.php` under `try`; the admin panel can hide them.
+The countdown follows the first day, number of days and length.
 
 Links can preselect a need: `/?interest=free#register` (`understand`, `choose`, `free`, `build`).
 Add `lang=am` for Amharic. English is the default.
